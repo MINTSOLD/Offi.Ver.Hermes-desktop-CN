@@ -82,10 +82,10 @@ function actionStatus(status: ActionStatusResponse): RailTaskStatus {
 
 function actionDetail(status: ActionStatusResponse): string {
   if (status.running) {
-    return 'Running'
+    return '运行中'
   }
 
-  return status.exit_code === 0 ? 'Completed' : `Failed (${status.exit_code ?? 'unknown'})`
+  return status.exit_code === 0 ? '已完成' : `Failed (${status.exit_code ?? 'unknown'})`
 }
 
 function prune(tasks: Record<string, DesktopActionTask>): Record<string, DesktopActionTask> {

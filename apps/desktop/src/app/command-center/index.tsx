@@ -81,9 +81,9 @@ interface SectionSearchEntry {
 }
 
 const NAVIGATION_SEARCH_ENTRIES: readonly NavigationSearchEntry[] = [
-  { id: 'nav-new-chat', route: NEW_CHAT_ROUTE, title: 'New session', detail: 'Start a fresh session' },
-  { id: 'nav-settings', route: SETTINGS_ROUTE, title: 'Settings', detail: 'Configure Hermes desktop' },
-  { id: 'nav-skills', route: SKILLS_ROUTE, title: 'Skills & Tools', detail: 'Enable skills, toolsets, and providers' },
+  { id: 'nav-new-chat', route: NEW_CHAT_ROUTE, title: '新建会话', detail: 'Start a fresh session' },
+  { id: 'nav-settings', route: SETTINGS_ROUTE, title: '设置', detail: 'Configure Hermes desktop' },
+  { id: 'nav-skills', route: SKILLS_ROUTE, title: '技能与工具', detail: 'Enable skills, toolsets, and providers' },
   {
     id: 'nav-messaging',
     route: MESSAGING_ROUTE,
@@ -94,9 +94,9 @@ const NAVIGATION_SEARCH_ENTRIES: readonly NavigationSearchEntry[] = [
 ]
 
 const SECTION_SEARCH_ENTRIES: readonly SectionSearchEntry[] = [
-  { id: 'section-sessions', section: 'sessions', title: 'Sessions panel', detail: 'Search, pin, and manage sessions' },
-  { id: 'section-system', section: 'system', title: 'System panel', detail: 'Gateway status, logs, restart/update' },
-  { id: 'section-usage', section: 'usage', title: 'Usage panel', detail: 'Token, cost, and skill activity' }
+  { id: 'section-sessions', section: 'sessions', title: '会话面板', detail: 'Search, pin, and manage sessions' },
+  { id: 'section-system', section: 'system', title: '系统面板', detail: 'Gateway status, logs, restart/update' },
+  { id: 'section-usage', section: 'usage', title: '使用情况面板', detail: 'Token, cost, and skill activity' }
 ]
 
 interface SessionSearchHit {
@@ -437,7 +437,7 @@ export function CommandCenterView({
           containerClassName="w-[min(36rem,calc(100vw-32rem))] min-w-80"
           loading={searchLoading}
           onChange={next => setQuery(next)}
-          placeholder="Search sessions, views, and actions"
+          placeholder="搜索会话、视图和操作"
           value={query}
         />
       }
@@ -465,13 +465,13 @@ export function CommandCenterView({
             {section === 'system' && (
               <OverlayActionButton disabled={systemLoading} onClick={() => void refreshSystem()}>
                 <IconRefresh className={cn('mr-1.5 size-3.5', systemLoading && 'animate-spin')} />
-                {systemLoading ? 'Refreshing...' : 'Refresh'}
+                {systemLoading ? 'Refreshing...' : '刷新'}
               </OverlayActionButton>
             )}
             {section === 'usage' && (
               <OverlayActionButton disabled={usageLoading} onClick={() => void refreshUsage(usagePeriod)}>
                 <IconRefresh className={cn('mr-1.5 size-3.5', usageLoading && 'animate-spin')} />
-                {usageLoading ? 'Refreshing...' : 'Refresh'}
+                {usageLoading ? 'Refreshing...' : '刷新'}
               </OverlayActionButton>
             )}
           </header>
@@ -531,7 +531,7 @@ export function CommandCenterView({
                                     event.stopPropagation()
                                     void exportSession(result.sessionId, { title: result.title })
                                   }}
-                                  title="Export session"
+                                  title="导出会话"
                                 >
                                   <IconDownload className="size-3.5" />
                                 </OverlayIconButton>
@@ -542,7 +542,7 @@ export function CommandCenterView({
                                     event.stopPropagation()
                                     void onDeleteSession(result.sessionId)
                                   }}
-                                  title="Delete session"
+                                  title="删除会话"
                                 >
                                   <IconTrash className="size-3.5" />
                                 </OverlayIconButton>
@@ -576,7 +576,7 @@ export function CommandCenterView({
           ) : section === 'sessions' ? (
             <div className="min-h-0 flex-1 overflow-y-auto">
               {!sessionListHasResults ? (
-                <OverlayCard className="px-3 py-4 text-sm text-muted-foreground">No sessions yet.</OverlayCard>
+                <OverlayCard className="px-3 py-4 text-sm text-muted-foreground">暂无会话。</OverlayCard>
               ) : (
                 <div className="grid gap-1.5">
                   {filteredSessions.map(session => {
@@ -602,14 +602,14 @@ export function CommandCenterView({
                         </OverlayIconButton>
                         <OverlayIconButton
                           onClick={() => void exportSession(session.id, { session, title: sessionTitle(session) })}
-                          title="Export session"
+                          title="导出会话"
                         >
                           <IconDownload className="size-3.5" />
                         </OverlayIconButton>
                         <OverlayIconButton
                           className="hover:text-destructive"
                           onClick={() => void onDeleteSession(session.id)}
-                          title="Delete session"
+                          title="删除会话"
                         >
                           <IconTrash className="size-3.5" />
                         </OverlayIconButton>
@@ -643,7 +643,7 @@ export function CommandCenterView({
                             )}
                           />
                           <span className="font-medium text-foreground">
-                            {status.gateway_running ? 'Messaging gateway running' : 'Messaging gateway stopped'}
+                            {status.gateway_running ? 'Messaging gateway running' : '消息网关已停止'}
                           </span>
                         </div>
                         <div className="mt-1 text-xs text-muted-foreground">
@@ -667,13 +667,13 @@ export function CommandCenterView({
                     )}
                   </div>
                 ) : (
-                  <div className="text-xs text-muted-foreground">Loading status...</div>
+                  <div className="text-xs text-muted-foreground">加载状态中...</div>
                 )}
               </OverlayCard>
 
               <OverlayCard className="min-h-0 overflow-hidden p-2">
                 <div className="mb-2 flex items-center justify-between">
-                  <span className="text-xs font-medium text-muted-foreground">Recent logs</span>
+                  <span className="text-xs font-medium text-muted-foreground">最近日志</span>
                   {systemError && (
                     <span className="inline-flex items-center gap-1 text-xs text-destructive">
                       <AlertCircle className="size-3.5" />
@@ -792,7 +792,7 @@ function UsagePanel({ error, loading, onPeriodChange, onRefresh, period, usage }
             />
           </div>
         ) : loading ? (
-          <div className="text-xs text-muted-foreground">Loading usage...</div>
+          <div className="text-xs text-muted-foreground">加载使用情况...</div>
         ) : (
           <div className="text-xs text-muted-foreground">
             No usage in the last {period} days.{' '}
@@ -806,7 +806,7 @@ function UsagePanel({ error, loading, onPeriodChange, onRefresh, period, usage }
       <div className="grid min-h-0 grid-rows-[auto_minmax(0,1fr)] gap-3">
         <OverlayCard className="p-3">
           <div className="mb-2 flex items-baseline justify-between">
-            <span className="text-xs font-medium text-muted-foreground">Daily tokens</span>
+            <span className="text-xs font-medium text-muted-foreground">每日令牌</span>
             <span className="flex items-center gap-3 text-[0.65rem] text-muted-foreground">
               <span className="inline-flex items-center gap-1">
                 <span className="size-2 bg-[color:var(--dt-primary)]/60" /> input
@@ -817,7 +817,7 @@ function UsagePanel({ error, loading, onPeriodChange, onRefresh, period, usage }
             </span>
           </div>
           {daily.length === 0 ? (
-            <div className="grid h-24 place-items-center text-xs text-muted-foreground">No daily activity.</div>
+            <div className="grid h-24 place-items-center text-xs text-muted-foreground">暂无每日活动。</div>
           ) : (
             <>
               <div className="flex h-24 items-end gap-px">
@@ -859,7 +859,7 @@ function UsagePanel({ error, loading, onPeriodChange, onRefresh, period, usage }
                 Top models
               </div>
               {byModel.length === 0 ? (
-                <div className="text-xs text-muted-foreground">No model usage yet.</div>
+                <div className="text-xs text-muted-foreground">暂无模型使用情况。</div>
               ) : (
                 <ul className="space-y-1">
                   {byModel.slice(0, 6).map(entry => (
@@ -883,7 +883,7 @@ function UsagePanel({ error, loading, onPeriodChange, onRefresh, period, usage }
                 Top skills
               </div>
               {topSkills.length === 0 ? (
-                <div className="text-xs text-muted-foreground">No skill activity yet.</div>
+                <div className="text-xs text-muted-foreground">暂无技能活动。</div>
               ) : (
                 <ul className="space-y-1">
                   {topSkills.slice(0, 6).map(entry => (

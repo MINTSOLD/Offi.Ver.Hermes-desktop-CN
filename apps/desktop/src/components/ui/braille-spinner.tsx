@@ -38,7 +38,7 @@ interface BrailleSpinnerProps {
  * `leading-none` and `items-center` so it sits vertically centred inside
  * its parent's line-box (e.g. the 1.1rem disclosure row).
  */
-export function BrailleSpinner({ ariaLabel = 'Loading', className, spinner = 'breathe' }: BrailleSpinnerProps) {
+export function BrailleSpinner({ ariaLabel = '加载中', className, spinner = 'breathe' }: BrailleSpinnerProps) {
   const spin = FRAMES_BY_NAME[spinner] ?? FRAMES_BY_NAME.breathe!
   const [frame, setFrame] = useState(0)
 

@@ -81,35 +81,35 @@ export function QueuePanel({ busy, editingId, entries, onDelete, onEdit, onSendN
                   )}
                 >
                   <Button
-                    aria-label="Edit queued turn"
+                    aria-label="编辑排队的回合"
                     className="h-5 w-5 rounded-md"
                     disabled={Boolean(editingId) && !isEditing}
                     onClick={() => onEdit(entry)}
                     size="icon-xs"
-                    title="Edit queued turn"
+                    title="编辑排队的回合"
                     type="button"
                     variant="ghost"
                   >
                     <Pencil size={11} />
                   </Button>
                   <Button
-                    aria-label="Send queued turn now"
+                    aria-label="立即发送排队的回合"
                     className="h-5 w-5 rounded-md"
                     disabled={busy || isEditing}
                     onClick={() => onSendNow(entry.id)}
                     size="icon-xs"
-                    title="Send queued turn now"
+                    title="立即发送排队的回合"
                     type="button"
                     variant="ghost"
                   >
                     <ArrowUp size={11} />
                   </Button>
                   <Button
-                    aria-label="Delete queued turn"
+                    aria-label="删除排队的回合"
                     className="h-5 w-5 rounded-md"
                     onClick={() => onDelete(entry.id)}
                     size="icon-xs"
-                    title="Delete queued turn"
+                    title="删除排队的回合"
                     type="button"
                     variant="ghost"
                   >

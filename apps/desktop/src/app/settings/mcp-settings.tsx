@@ -100,7 +100,7 @@ export function McpSettings({ gateway, onConfigSaved, query }: McpSettingsProps)
     const nextName = name.trim()
 
     if (!nextName) {
-      notify({ kind: 'error', title: 'Name required', message: 'Give this MCP server a config key.' })
+      notify({ kind: 'error', title: '名称必填', message: '为该 MCP 服务器提供一个配置键。' })
 
       return
     }
@@ -137,7 +137,7 @@ export function McpSettings({ gateway, onConfigSaved, query }: McpSettingsProps)
       setConfig(nextConfig)
       setSelected(nextName)
       onConfigSaved?.()
-      notify({ kind: 'success', title: 'MCP server saved', message: `${nextName} applies after MCP reload.` })
+      notify({ kind: 'success', title: 'MCP 服务器已保存', message: `${nextName} applies after MCP reload.` })
     } catch (err) {
       notifyError(err, 'Save failed')
     } finally {
@@ -166,7 +166,7 @@ export function McpSettings({ gateway, onConfigSaved, query }: McpSettingsProps)
 
   const reloadMcp = async () => {
     if (!gateway) {
-      notify({ kind: 'warning', title: 'Gateway unavailable', message: 'Reconnect the gateway before reloading MCP.' })
+      notify({ kind: 'warning', title: '网关不可用', message: '重新加载 MCP 之前请重新连接网关。' })
 
       return
     }
@@ -178,7 +178,7 @@ export function McpSettings({ gateway, onConfigSaved, query }: McpSettingsProps)
         confirm: true,
         session_id: activeSessionId ?? undefined
       })
-      notify({ kind: 'success', title: 'MCP tools reloaded', message: 'New tool schemas apply to fresh turns.' })
+      notify({ kind: 'success', title: 'MCP 工具已重新加载', message: '新工具模式将应用于新回合。' })
     } catch (err) {
       notifyError(err, 'MCP reload failed')
     } finally {
@@ -189,9 +189,9 @@ export function McpSettings({ gateway, onConfigSaved, query }: McpSettingsProps)
   return (
     <SettingsContent>
       <div className="mb-4 flex items-center justify-between gap-3">
-        <SectionHeading icon={Package} meta={`${names.length} configured`} title="MCP servers" />
+        <SectionHeading icon={Package} meta={`${names.length} configured`} title="MCP 服务器" />
         <div className="flex items-center gap-2">
-          <OverlayActionButton onClick={() => setSelected(null)}>New server</OverlayActionButton>
+          <OverlayActionButton onClick={() => setSelected(null)}>新建服务器</OverlayActionButton>
           <OverlayActionButton disabled={reloading} onClick={() => void reloadMcp()}>
             {reloading ? 'Reloading...' : 'Reload MCP'}
           </OverlayActionButton>
@@ -201,7 +201,7 @@ export function McpSettings({ gateway, onConfigSaved, query }: McpSettingsProps)
       <div className="grid min-h-0 gap-4 lg:grid-cols-[17rem_minmax(0,1fr)]">
         <OverlayCard className="min-h-64 overflow-hidden p-2">
           {filtered.length === 0 ? (
-            <EmptyState description="Add a stdio or HTTP server to expose MCP tools." title="No MCP servers" />
+            <EmptyState description="Add a stdio or HTTP server to expose MCP tools." title="无 MCP 服务器" />
           ) : (
             <div className="grid gap-1">
               {filtered.map(serverName => {
@@ -232,14 +232,14 @@ export function McpSettings({ gateway, onConfigSaved, query }: McpSettingsProps)
         <OverlayCard className="grid gap-3 p-4">
           <div className="flex items-center gap-2 text-sm font-medium">
             <Wrench className="size-4 text-muted-foreground" />
-            {selected ? 'Edit server' : 'New server'}
+            {selected ? 'Edit server' : '新建服务器'}
           </div>
           <label className="grid gap-1.5">
-            <span className="text-xs text-muted-foreground">Name</span>
+            <span className="text-xs text-muted-foreground">名称</span>
             <Input onChange={event => setName(event.currentTarget.value)} placeholder="filesystem" value={name} />
           </label>
           <label className="grid gap-1.5">
-            <span className="text-xs text-muted-foreground">Server JSON</span>
+            <span className="text-xs text-muted-foreground">服务器 JSON</span>
             <Textarea
               className="min-h-80 font-mono text-xs"
               onChange={event => setBody(event.currentTarget.value)}

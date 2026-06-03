@@ -21,7 +21,7 @@ export function SkinSlashPopover({ draft, onSelect }: SkinSlashPopoverProps) {
 
   return (
     <div
-      aria-label="Desktop theme suggestions"
+      aria-label="桌面主题建议"
       className={COMPLETION_DRAWER_CLASS}
       data-slot="composer-skin-completion-drawer"
       data-state="open"
@@ -29,7 +29,7 @@ export function SkinSlashPopover({ draft, onSelect }: SkinSlashPopoverProps) {
     >
       <div className="grid gap-0.5 pt-0.5">
         {items.length === 0 ? (
-          <CompletionDrawerEmpty title="No matching themes.">
+          <CompletionDrawerEmpty title="没有匹配的主题。">
             Try <span className="font-mono text-foreground/80">/skin list</span>.
           </CompletionDrawerEmpty>
         ) : (

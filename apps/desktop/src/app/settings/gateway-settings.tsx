@@ -119,8 +119,8 @@ export function GatewaySettings() {
     if (state.mode === 'remote' && !canUseRemote) {
       notify({
         kind: 'warning',
-        title: 'Remote gateway incomplete',
-        message: 'Enter a remote URL and session token before switching to remote.'
+        title: '远程网关配置不完整',
+        message: '在切换到远程之前，请输入远程 URL 和会话令牌。'
       })
 
       return
@@ -151,8 +151,8 @@ export function GatewaySettings() {
     if (!canUseRemote) {
       notify({
         kind: 'warning',
-        title: 'Remote gateway incomplete',
-        message: 'Enter a remote URL and session token before testing.'
+        title: '远程网关配置不完整',
+        message: '在测试之前，请输入远程 URL 和会话令牌。'
       })
 
       return
@@ -170,7 +170,7 @@ export function GatewaySettings() {
 
       const message = `Connected to ${result.baseUrl}${result.version ? ` · Hermes ${result.version}` : ''}`
       setLastTest(message)
-      notify({ kind: 'success', title: 'Remote gateway reachable', message })
+      notify({ kind: 'success', title: '远程网关可达', message })
     } catch (err) {
       notifyError(err, 'Remote gateway test failed')
     } finally {
@@ -186,7 +186,7 @@ export function GatewaySettings() {
     return (
       <EmptyState
         description="The desktop IPC bridge does not expose gateway settings."
-        title="Gateway settings unavailable"
+        title="网关设置不可用"
       />
     )
   }
@@ -209,7 +209,7 @@ export function GatewaySettings() {
         <div className="mb-5 flex items-start gap-2 rounded-xl border border-destructive/30 bg-destructive/10 px-3 py-2.5 text-[length:var(--conversation-caption-font-size)] text-destructive">
           <AlertCircle className="mt-0.5 size-4 shrink-0" />
           <div>
-            <div className="font-medium">Environment variables are controlling this desktop session.</div>
+            <div className="font-medium">环境变量正在控制此桌面会话。</div>
             <div className="mt-1 leading-5">
               Unset <code>HERMES_DESKTOP_REMOTE_URL</code> and <code>HERMES_DESKTOP_REMOTE_TOKEN</code> to use the saved
               setting below.
@@ -225,7 +225,7 @@ export function GatewaySettings() {
           disabled={state.envOverride}
           icon={Monitor}
           onSelect={() => setState(current => ({ ...current, mode: 'local' }))}
-          title="Local gateway"
+          title="本地网关"
         />
         <ModeCard
           active={state.mode === 'remote'}
@@ -233,7 +233,7 @@ export function GatewaySettings() {
           disabled={state.envOverride}
           icon={Globe}
           onSelect={() => setState(current => ({ ...current, mode: 'remote' }))}
-          title="Remote gateway"
+          title="远程网关"
         />
       </div>
 
@@ -249,7 +249,7 @@ export function GatewaySettings() {
             />
           }
           description="Base URL for the remote dashboard backend. Path prefixes are supported, for example /hermes."
-          title="Remote URL"
+          title="远程 URL"
         />
         <ListRow
           action={
@@ -266,7 +266,7 @@ export function GatewaySettings() {
             />
           }
           description="The dashboard session token used for REST and WebSocket access. Leave blank to keep the saved token."
-          title="Session token"
+          title="会话令牌"
         />
       </div>
 

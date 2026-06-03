@@ -27,13 +27,13 @@ interface AuxTaskMeta {
 
 const AUX_TASKS: readonly AuxTaskMeta[] = [
   { key: 'vision', label: 'Vision', hint: 'Image analysis' },
-  { key: 'web_extract', label: 'Web extract', hint: 'Page summarization' },
+  { key: 'web_extract', label: '网页提取', hint: 'Page summarization' },
   { key: 'compression', label: 'Compression', hint: 'Context compaction' },
-  { key: 'session_search', label: 'Session search', hint: 'Recall queries' },
-  { key: 'skills_hub', label: 'Skills hub', hint: 'Skill search' },
+  { key: 'session_search', label: '会话搜索', hint: 'Recall queries' },
+  { key: 'skills_hub', label: '技能中心', hint: 'Skill search' },
   { key: 'approval', label: 'Approval', hint: 'Smart auto-approve' },
   { key: 'mcp', label: 'MCP', hint: 'MCP tool routing' },
-  { key: 'title_generation', label: 'Title gen', hint: 'Session titles' },
+  { key: 'title_generation', label: '标题生成', hint: 'Session titles' },
   { key: 'curator', label: 'Curator', hint: 'Skill-usage review' }
 ]
 
@@ -207,7 +207,7 @@ export function ModelSettings({ onMainModelChanged }: ModelSettingsProps) {
         <SectionHeading
           icon={Sparkles}
           meta={mainModel ? `${mainModel.provider} / ${mainModel.model}` : undefined}
-          title="Main model"
+          title="主模型"
         />
         <p className="mb-3 text-xs text-muted-foreground">
           Applies to new sessions. Use the model picker in the composer to hot-swap the active chat.
@@ -215,7 +215,7 @@ export function ModelSettings({ onMainModelChanged }: ModelSettingsProps) {
         <div className="flex flex-wrap items-center gap-2">
           <Select onValueChange={setSelectedProvider} value={selectedProvider}>
             <SelectTrigger className={cn('min-w-40', CONTROL_TEXT)}>
-              <SelectValue placeholder="Provider" />
+              <SelectValue placeholder="提供商" />
             </SelectTrigger>
             <SelectContent>
               {providerOptions.map(provider => (
@@ -239,7 +239,7 @@ export function ModelSettings({ onMainModelChanged }: ModelSettingsProps) {
           </Select>
           <Button disabled={!selectedProvider || !selectedModel || applying} onClick={() => void applyMainModel()} size="sm">
             {applying ? <Loader2 className="size-3.5 animate-spin" /> : <Sparkles className="size-3.5" />}
-            {applying ? 'Applying...' : 'Apply'}
+            {applying ? 'Applying...' : '应用'}
           </Button>
         </div>
         {error && <div className="mt-2 text-xs text-destructive">{error}</div>}
@@ -247,7 +247,7 @@ export function ModelSettings({ onMainModelChanged }: ModelSettingsProps) {
 
       <section>
         <div className="mb-2.5 flex items-center justify-between">
-          <SectionHeading icon={Cpu} title="Auxiliary models" />
+          <SectionHeading icon={Cpu} title="辅助模型" />
           <Button
             disabled={!mainModel || applying}
             onClick={() => void resetAuxiliaryModels()}
@@ -298,7 +298,7 @@ export function ModelSettings({ onMainModelChanged }: ModelSettingsProps) {
                         value={auxDraft.provider}
                       >
                         <SelectTrigger className={cn('min-w-32', CONTROL_TEXT)}>
-                          <SelectValue placeholder="Provider" />
+                          <SelectValue placeholder="提供商" />
                         </SelectTrigger>
                         <SelectContent>
                           {providerOptions.map(provider => (
@@ -328,7 +328,7 @@ export function ModelSettings({ onMainModelChanged }: ModelSettingsProps) {
                         onClick={() => void applyAuxiliaryDraft(meta.key)}
                         size="sm"
                       >
-                        {applying ? 'Applying...' : 'Apply'}
+                        {applying ? 'Applying...' : '应用'}
                       </Button>
                       <Button onClick={() => setEditingAuxTask(null)} size="sm" variant="ghost">
                         Cancel

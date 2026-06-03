@@ -52,7 +52,7 @@ export function OverlaySearchInput({
           <Loader2 className="pointer-events-none size-3.5 animate-spin text-muted-foreground/70" />
         ) : value ? (
           <Button
-            aria-label="Clear search"
+            aria-label="清除搜索"
             className="text-muted-foreground/85 hover:bg-accent/60 hover:text-foreground"
             onClick={clear}
             size="icon-xs"

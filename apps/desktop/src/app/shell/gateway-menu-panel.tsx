@@ -44,9 +44,9 @@ export function GatewayMenuPanel({
   const inferenceReady = gatewayOpen && inferenceStatus?.ready === true
 
   const connectionLabel = gatewayOpen
-    ? 'Connected'
+    ? '已连接'
     : gatewayConnecting
-      ? 'Connecting'
+      ? '连接中'
       : prettyState(gatewayState || 'offline')
 
   const inferenceLabel = gatewayOpen
@@ -55,7 +55,7 @@ export function GatewayMenuPanel({
       : inferenceStatus
         ? 'Inference not ready'
         : 'Checking inference'
-    : 'Disconnected'
+    : '已断开'
 
   const platforms = Object.entries(statusSnapshot?.gateway_platforms || {}).sort(([l], [r]) => l.localeCompare(r))
   const recentLogs = logLines.slice(-5)
@@ -77,11 +77,11 @@ export function GatewayMenuPanel({
         </div>
         <div className="flex items-center">
           <Button
-            aria-label="Open system panel"
+            aria-label="打开系统面板"
             className="size-7 text-muted-foreground hover:text-foreground"
             onClick={onOpenSystem}
             size="icon-sm"
-            title="Open system panel"
+            title="打开系统面板"
             variant="ghost"
           >
             <IconLayoutDashboard />
@@ -96,7 +96,7 @@ export function GatewayMenuPanel({
 
       {recentLogs.length > 0 && (
         <div className="border-t border-border/50 px-3 py-2">
-          <SectionLabel>Recent activity</SectionLabel>
+          <SectionLabel>最近活动</SectionLabel>
           <ul className="mt-1.5 space-y-0.5">
             {recentLogs.map((line, index) => (
               <li
@@ -120,7 +120,7 @@ export function GatewayMenuPanel({
 
       {platforms.length > 0 && (
         <div className="border-t border-border/50 px-3 py-2">
-          <SectionLabel>Messaging platforms</SectionLabel>
+          <SectionLabel>消息平台</SectionLabel>
           <ul className="mt-1.5 space-y-1">
             {platforms.map(([name, platform]) => (
               <li className="flex items-center justify-between gap-2 text-xs" key={name}>

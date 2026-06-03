@@ -219,7 +219,7 @@ export function useStatusbarItems({
             <Sparkles className="size-3" />
           ),
         id: 'agents',
-        label: 'Agents',
+        label: '代理商',
         onSelect: openAgents,
         title: agentsOpen ? 'Close agents' : 'Open agents',
         variant: 'action'
@@ -228,7 +228,7 @@ export function useStatusbarItems({
         icon: <Clock className="size-3" />,
         id: 'cron',
         label: 'Cron',
-        title: 'Open cron jobs',
+        title: '打开定时任务',
         to: CRON_ROUTE,
         variant: 'action'
       }
@@ -256,8 +256,8 @@ export function useStatusbarItems({
         hidden: !busy || !turnStartedAt,
         icon: <Loader2 className="size-3 animate-spin" />,
         id: 'running-timer',
-        label: 'Running',
-        title: 'Current turn elapsed',
+        label: '运行中',
+        title: '当前回合耗时',
         variant: 'text'
       },
       {
@@ -265,7 +265,7 @@ export function useStatusbarItems({
         hidden: !contextUsage,
         id: 'context-usage',
         label: contextUsage,
-        title: 'Context usage',
+        title: '上下文使用',
         variant: 'text'
       },
       {
@@ -273,7 +273,7 @@ export function useStatusbarItems({
         hidden: !sessionStartedAt,
         id: 'session-timer',
         label: 'Session',
-        title: 'Runtime session elapsed',
+        title: '运行时会话耗时',
         variant: 'text'
       },
       {
@@ -296,7 +296,7 @@ export function useStatusbarItems({
               menuContent: modelMenuContent,
               title: currentProvider
                 ? `Model · ${currentProvider}: ${currentModel || 'none'}`
-                : 'Switch model',
+                : '切换模型',
               variant: 'menu' as const
             }
           : {

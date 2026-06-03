@@ -127,7 +127,7 @@ function titleForTool(name: string): string {
 }
 
 const PREFIX_META: { icon?: string; prefix: string; tone: ToolTone; verb: string }[] = [
-  { prefix: 'browser_', verb: 'Browser', icon: 'globe', tone: 'browser' },
+  { prefix: 'browser_', verb: '浏览器', icon: 'globe', tone: 'browser' },
   { prefix: 'web_', verb: 'Web', icon: 'globe', tone: 'web' }
 ]
 
@@ -987,7 +987,7 @@ function toolSubtitle(
 
 function toolDetailLabel(toolName: string): string {
   if (toolName === 'web_search') {
-    return 'Details'
+    return '详情'
   }
 
   if (toolName === 'browser_snapshot') {
@@ -1156,7 +1156,7 @@ export function toolCopyPayload(part: ToolPart, view: ToolView): { label: string
     return { label: 'Copy output', text: detail }
   }
 
-  return { label: 'Copy', text: view.title }
+  return { label: '复制', text: view.title }
 }
 
 function dynamicTitle(
@@ -1170,7 +1170,7 @@ function dynamicTitle(
   if (part.toolName === 'web_extract') {
     const url = findFirstUrl(args, result)
 
-    return url ? `${verb('Reading', 'Read')} ${hostnameOf(url)}` : fallback
+    return url ? `${verb('Reading', '已读')} ${hostnameOf(url)}` : fallback
   }
 
   if (part.toolName === 'browser_navigate') {
@@ -1189,7 +1189,7 @@ function dynamicTitle(
     const command = firstStringField(args, ['command', 'code']) || contextValue(args)
 
     if (command) {
-      const verbText = part.toolName === 'execute_code' ? verb('Running code', 'Ran code') : verb('Running', 'Ran')
+      const verbText = part.toolName === 'execute_code' ? verb('Running code', 'Ran code') : verb('运行中', 'Ran')
 
       return `${verbText} · ${compactPreview(command, 160)}`
     }

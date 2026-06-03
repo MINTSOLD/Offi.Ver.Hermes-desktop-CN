@@ -1,0 +1,242 @@
+{
+  "app": {
+    "name": "Hermes",
+    "productName": "Hermes 智能助手"
+  },
+  "sidebar": {
+    "newSession": "新建会话",
+    "skillsAndTools": "技能与工具",
+    "messaging": "消息",
+    "artifacts": "工件",
+    "cron": "定时任务",
+    "agents": "智能体",
+    "profiles": "配置文件",
+    "settings": "设置",
+    "commandCenter": "命令中心"
+  },
+  "chat": {
+    "placeholderStarting": "正在启动 Hermes...",
+    "placeholderFollowUp": "发送后续消息",
+    "placeholderNewChat": "开始新聊天...",
+    "send": "发送",
+    "stop": "停止",
+    "queueMessage": "排队消息",
+    "newSession": "新建会话",
+    "copy": "复制",
+    "edit": "编辑",
+    "delete": "删除",
+    "retry": "重试",
+    "undo": "撤销",
+    "save": "保存",
+    "cancel": "取消",
+    "confirm": "确认",
+    "close": "关闭",
+    "open": "打开",
+    "refresh": "刷新",
+    "loading": "加载中...",
+    "thinking": "思考中...",
+    "working": "工作中...",
+    "done": "完成",
+    "failed": "失败",
+    "error": "错误",
+    "warning": "警告",
+    "success": "成功",
+    "info": "信息"
+  },
+  "composer": {
+    "startVoiceConversation": "开始语音对话",
+    "muteMicrophone": "静音麦克风",
+    "unmuteMicrophone": "取消静音",
+    "stopListeningAndSend": "停止聆听并发送",
+    "endVoiceConversation": "结束语音对话",
+    "dictating": "正在听写",
+    "transcribing": "正在转录",
+    "preparingVoice": "准备语音中",
+    "voiceUnavailable": "语音不可用",
+    "noSpeechDetected": "未检测到语音",
+    "tryRecordingAgain": "请重新录制。",
+    "voiceTranscriptionNotAvailable": "语音转录尚不可用。",
+    "addContext": "添加上下文",
+    "attachImages": "附加图片",
+    "clipboard": "剪贴板",
+    "dropFiles": "拖放文件",
+    "commonCommands": "常用命令",
+    "hotkeys": "快捷键",
+    "desktopThemeSuggestions": "桌面主题建议",
+    "noMatchingThemes": "没有匹配的主题。",
+    "lookingUp": "正在查找...",
+    "noMatches": "没有匹配项。",
+    "editQueuedTurn": "编辑排队的回合",
+    "sendQueuedTurnNow": "立即发送排队的回合",
+    "deleteQueuedTurn": "删除排队的回合"
+  },
+  "contextMenu": {
+    "codeReview": "代码审查",
+    "codeReviewDesc": "审查当前变更是否存在回归问题、遗漏的边界情况和缺失的测试。",
+    "implementationPlan": "实现方案",
+    "implementationPlanDesc": "在修改代码之前先概述方法，以保持差异的聚焦。",
+    "explainThis": "解释此内容",
+    "explainThisDesc": "逐步讲解所选代码的工作原理，并链接到关键文件。"
+  },
+  "settings": {
+    "title": "设置",
+    "about": "关于",
+    "appearance": "外观",
+    "config": "配置",
+    "gateway": "网关",
+    "keys": "密钥",
+    "mcp": "MCP",
+    "models": "模型",
+    "sessions": "会话",
+    "toolsets": "工具集",
+    "version": "版本",
+    "author": "作者",
+    "description": "Hermes Agent 的桌面客户端。",
+    "nativeDesktopShell": "Hermes Agent 的原生桌面客户端。"
+  },
+  "gateway": {
+    "status": "状态",
+    "connected": "已连接",
+    "disconnected": "已断开",
+    "connecting": "连接中...",
+    "restarting": "正在重启...",
+    "platforms": "平台",
+    "restart": "重启网关",
+    "start": "启动网关",
+    "stop": "停止网关"
+  },
+  "preview": {
+    "title": "预览",
+    "previewUnavailable": "预览不可用",
+    "previewAnyway": "仍要预览",
+    "thisFileIsLarge": "此文件很大",
+    "thisLooksLikeBinary": "这看起来像是二进制文件",
+    "noInlinePreview": "无内联预览",
+    "hidePreviewConsole": "隐藏预览控制台",
+    "showPreviewConsole": "显示预览控制台",
+    "hidePreviewDevTools": "隐藏预览开发者工具",
+    "openPreviewDevTools": "打开预览开发者工具",
+    "restartPreviewServer": "重启预览服务器",
+    "previewServerRestarted": "预览服务器已重启",
+    "previewRestartFailed": "预览重启失败",
+    "copySelectedToClipboard": "复制选中内容到剪贴板",
+    "copyAllToClipboard": "复制全部到剪贴板",
+    "clearConsole": "清空控制台",
+    "sendToChat": "发送到聊天",
+    "sentToChat": "已发送到聊天",
+    "selectEntry": "选择条目",
+    "deselectEntry": "取消选择条目",
+    "resizePreviewConsole": "调整预览控制台大小"
+  },
+  "artifacts": {
+    "title": "工件",
+    "indexingRecentSessionArtifacts": "正在索引最近的会话工件",
+    "refreshArtifacts": "刷新工件",
+    "refreshingArtifacts": "正在刷新工件",
+    "linkTitle": "链接标题",
+    "name": "名称",
+    "titleOrName": "标题 / 名称",
+    "goToPage": "前往页面",
+    "copy": "复制",
+    "copied": "已复制"
+  },
+  "agents": {
+    "title": "智能体",
+    "delegation": "委托",
+    "workers": "工作者",
+    "active": "活跃",
+    "idle": "空闲",
+    "running": "运行中"
+  },
+  "cron": {
+    "title": "定时任务",
+    "create": "创建任务",
+    "edit": "编辑任务",
+    "delete": "删除任务",
+    "pause": "暂停",
+    "resume": "恢复",
+    "runNow": "立即运行",
+    "schedule": "计划",
+    "status": "状态",
+    "enabled": "已启用",
+    "disabled": "已禁用"
+  },
+  "profiles": {
+    "title": "配置文件",
+    "create": "创建配置文件",
+    "delete": "删除配置文件",
+    "rename": "重命名",
+    "switch": "切换",
+    "default": "默认"
+  },
+  "notifications": {
+    "title": "通知",
+    "clearAll": "清除全部",
+    "noNotifications": "暂无通知"
+  },
+  "onboarding": {
+    "welcome": "欢迎使用 Hermes",
+    "getStarted": "开始使用",
+    "next": "下一步",
+    "skip": "跳过",
+    "finish": "完成"
+  },
+  "updates": {
+    "checkForUpdates": "检查更新",
+    "updateAvailable": "有可用更新",
+    "noUpdates": "已是最新版本",
+    "downloading": "正在下载...",
+    "install": "安装更新",
+    "later": "稍后"
+  },
+  "statusbar": {
+    "ready": "就绪",
+    "busy": "忙碌",
+    "offline": "离线"
+  },
+  "modelPicker": {
+    "title": "选择模型",
+    "search": "搜索模型...",
+    "recent": "最近使用",
+    "all": "全部",
+    "provider": "提供商"
+  },
+  "terminal": {
+    "title": "终端",
+    "newTab": "新建标签页",
+    "closeTab": "关闭标签页",
+    "clear": "清空"
+  },
+  "fileTree": {
+    "title": "文件",
+    "collapseAll": "全部折叠",
+    "expandAll": "全部展开",
+    "refresh": "刷新"
+  },
+  "skills": {
+    "title": "技能",
+    "install": "安装",
+    "uninstall": "卸载",
+    "update": "更新",
+    "search": "搜索技能...",
+    "installed": "已安装",
+    "available": "可用"
+  },
+  "commandCenter": {
+    "title": "命令中心",
+    "search": "搜索命令...",
+    "noResults": "无结果",
+    "recent": "最近使用"
+  },
+  "messaging": {
+    "title": "消息",
+    "platforms": "平台",
+    "connect": "连接",
+    "disconnect": "断开"
+  },
+  "errors": {
+    "generic": "出错了",
+    "tryAgain": "请重试",
+    "restartHermes": "请重启 Hermes"
+  }
+}

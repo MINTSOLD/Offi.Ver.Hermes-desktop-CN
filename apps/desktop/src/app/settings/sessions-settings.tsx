@@ -110,7 +110,7 @@ export function SessionsSettings({ query }: SearchProps) {
       <SectionHeading
         icon={Archive}
         meta={sessions.length ? String(sessions.length) : undefined}
-        title="Archived sessions"
+        title="已归档会话"
       />
       <p className="mb-2 text-[length:var(--conversation-caption-font-size)] text-(--ui-text-tertiary)">
         Archived chats are hidden from the sidebar but keep all their messages. Ctrl/⌘-click a chat in the sidebar to
@@ -120,7 +120,7 @@ export function SessionsSettings({ query }: SearchProps) {
       {filtered.length === 0 ? (
         <EmptyState
           description={query.trim() ? 'No archived chats match your search.' : 'Archive a chat to hide it here.'}
-          title="Nothing archived"
+          title="暂无归档"
         />
       ) : (
         <div className="divide-y divide-border/30">
@@ -140,15 +140,15 @@ export function SessionsSettings({ query }: SearchProps) {
                       variant="outline"
                     >
                       {busy ? <Loader2 className="size-3.5 animate-spin" /> : <ArchiveOff className="size-3.5" />}
-                      <span>Unarchive</span>
+                      <span>取消归档</span>
                     </Button>
                     <Button
-                      aria-label="Delete permanently"
+                      aria-label="永久删除"
                       className="text-muted-foreground hover:text-destructive"
                       disabled={busy}
                       onClick={() => void remove(session)}
                       size="icon"
-                      title="Delete permanently"
+                      title="永久删除"
                       type="button"
                       variant="ghost"
                     >
@@ -218,7 +218,7 @@ function DefaultProjectDirSetting() {
 
       const result = await settings.setDefaultProjectDir(picked.dir)
       setDir(result.dir)
-      notify({ durationMs: 2_000, kind: 'success', message: 'Default project directory updated' })
+      notify({ durationMs: 2_000, kind: 'success', message: '默认项目目录已更新' })
     } catch (err) {
       notifyError(err, 'Could not update default directory')
     } finally {
@@ -245,7 +245,7 @@ function DefaultProjectDirSetting() {
 
   return (
     <div className="mb-6">
-      <SectionHeading icon={FolderOpen} title="Default project directory" />
+      <SectionHeading icon={FolderOpen} title="默认项目目录" />
       <p className="mb-2 text-[length:var(--conversation-caption-font-size)] text-(--ui-text-tertiary)">
         New sessions start in this folder unless you pick another. Leave it unset to use your home directory.
       </p>
@@ -264,7 +264,7 @@ function DefaultProjectDirSetting() {
           </div>
         }
         description={dir || `Defaults to ${fallback || '~/hermes-projects'}.`}
-        title={dir ? dir : 'Not set'}
+        title={dir ? dir : '未设置'}
       />
     </div>
   )

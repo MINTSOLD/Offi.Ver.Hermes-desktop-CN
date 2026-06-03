@@ -67,7 +67,7 @@ export function ZoomableImage({ className, containerClassName, src, alt, slot, .
         const saved = await window.hermesDesktop.saveImageFromUrl(src)
 
         if (saved) {
-          notify({ kind: 'success', title: 'Image saved', message: imageFilename(src) })
+          notify({ kind: 'success', title: '图片已保存', message: imageFilename(src) })
         }
 
         return
@@ -80,8 +80,8 @@ export function ZoomableImage({ className, containerClassName, src, alt, slot, .
           await startBrowserDownload(src)
           notify({
             kind: 'info',
-            title: 'Download started',
-            message: 'Restart Hermes Desktop to use Save Image.'
+            title: '下载已开始',
+            message: '重启 Hermes 桌面版以使用保存图片功能。'
           })
         } catch (fallbackError) {
           notifyError(fallbackError, 'Restart Hermes Desktop to save images')

@@ -43,8 +43,8 @@ export function UrlDialog({
             <Globe className="size-4" />
           </span>
           <div className="grid gap-0.5 text-left">
-            <DialogTitle>Attach a URL</DialogTitle>
-            <DialogDescription>Hermes will fetch the page and include it as context for this turn.</DialogDescription>
+            <DialogTitle>附加 URL</DialogTitle>
+            <DialogDescription>Hermes 将获取该页面并将其作为本回合的上下文。</DialogDescription>
           </div>
         </DialogHeader>
         <form

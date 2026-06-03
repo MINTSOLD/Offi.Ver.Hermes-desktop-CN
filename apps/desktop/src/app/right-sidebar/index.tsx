@@ -31,7 +31,7 @@ interface RightSidebarTab {
 }
 
 const RIGHT_SIDEBAR_TABS: readonly RightSidebarTab[] = [
-  { id: 'files', label: 'File system', icon: 'files' },
+  { id: 'files', label: '文件系统', icon: 'files' },
   { id: 'terminal', label: 'Terminal', icon: 'terminal' }
 ]
 
@@ -64,7 +64,7 @@ export function RightSidebarPane({
       defaultPath: hasCwd ? currentCwd : undefined,
       directories: true,
       multiple: false,
-      title: 'Change working directory'
+      title: '更改工作目录'
     })
 
     if (selected?.[0]) {
@@ -82,7 +82,7 @@ export function RightSidebarPane({
 
       setCurrentSessionPreviewTarget(preview, 'file-browser', path)
     } catch (error) {
-      notifyError(error, 'Preview unavailable')
+      notifyError(error, '预览不可用')
     }
   }
 
@@ -92,7 +92,7 @@ export function RightSidebarPane({
 
   return (
     <aside
-      aria-label="Right sidebar"
+      aria-label="右侧边栏"
       className="before:pointer-events-none relative flex h-full w-full min-w-0 flex-col overflow-hidden border-l border-(--ui-stroke-secondary) bg-(--ui-sidebar-surface-background) pt-(--titlebar-height) text-(--ui-text-tertiary) shadow-[inset_0.0625rem_0_0_color-mix(in_srgb,white_18%,transparent)] before:absolute before:inset-x-0 before:top-(--titlebar-height) before:z-1 before:h-px before:bg-(--ui-stroke-tertiary)"
     >
       <RightSidebarChrome activeTab={effectiveTab} branch={currentBranch} tabs={tabs} />
@@ -136,7 +136,7 @@ function RightSidebarChrome({
   return (
     <header className="shrink-0 bg-transparent text-[0.75rem]">
       <div className="flex items-center gap-2 border-b border-(--ui-stroke-tertiary) px-2.5 py-1">
-        <nav aria-label="Right sidebar panels" className="flex min-w-0 items-center gap-1">
+        <nav aria-label="右侧边栏面板" className="flex min-w-0 items-center gap-1">
           {tabs.map(tab => (
             <button
               aria-label={tab.label}
@@ -211,7 +211,7 @@ function FilesystemTab({
           <SidebarPanelLabel>{cwdName}</SidebarPanelLabel>
         </button>
         <Button
-          aria-label="Open folder"
+          aria-label="打开文件夹"
           className={HEADER_ACTION_CLASS}
           onClick={() => void onChangeFolder()}
           size="icon"
@@ -221,23 +221,23 @@ function FilesystemTab({
           <Codicon name="folder-opened" size="0.8125rem" />
         </Button>
         <Button
-          aria-label="Collapse all folders"
+          aria-label="折叠所有文件夹"
           className={HEADER_ACTION_REVEAL_CLASS}
           disabled={!hasCwd || !canCollapse}
           onClick={onCollapseAll}
           size="icon"
-          title="Collapse all folders"
+          title="折叠所有文件夹"
           variant="ghost"
         >
           <Codicon name="collapse-all" size="0.8125rem" />
         </Button>
         <Button
-          aria-label="Refresh tree"
+          aria-label="刷新目录树"
           className={HEADER_ACTION_REVEAL_CLASS}
           disabled={!hasCwd || loading}
           onClick={onRefresh}
           size="icon"
-          title="Refresh tree"
+          title="刷新目录树"
           variant="ghost"
         >
           <Codicon name="refresh" size="0.8125rem" spinning={loading} />
@@ -292,7 +292,7 @@ function FileTreeBody({
   openState
 }: FileTreeBodyProps) {
   if (!cwd) {
-    return <EmptyState body="Set a working directory from the status bar to browse files." title="No project" />
+    return <EmptyState body="Set a working directory from the status bar to browse files." title="无项目" />
   }
 
   if (error) {
@@ -304,14 +304,14 @@ function FileTreeBody({
   }
 
   if (data.length === 0) {
-    return <EmptyState body="This folder is empty." title="Empty" />
+    return <EmptyState body="This folder is empty." title="空" />
   }
 
   return (
     <ErrorBoundary
       fallback={({ reset }) => (
         <div className="flex min-h-0 flex-1 flex-col items-center justify-center gap-2 px-4 text-center">
-          <EmptyState body="The file tree hit an error rendering this folder." title="Tree error" />
+          <EmptyState body="The file tree hit an error rendering this folder." title="目录树错误" />
           <button
             className="text-[0.68rem] font-medium text-muted-foreground transition hover:text-foreground"
             onClick={reset}
@@ -341,7 +341,7 @@ function FileTreeBody({
 
 function FileTreeLoadingState() {
   return (
-    <div aria-label="Loading file tree" className="grid min-h-0 flex-1 place-items-center px-3" role="status">
+    <div aria-label="加载文件树" className="grid min-h-0 flex-1 place-items-center px-3" role="status">
       <Loader
         aria-hidden="true"
         className="size-8 text-(--ui-text-tertiary)"

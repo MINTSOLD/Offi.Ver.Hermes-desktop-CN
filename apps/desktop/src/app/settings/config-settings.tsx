@@ -54,7 +54,7 @@ function ConfigField({
   if (schema.type === 'boolean') {
     return row(
       <div className="flex items-center justify-end gap-3">
-        <span className="text-xs text-muted-foreground">{value ? 'On' : 'Off'}</span>
+        <span className="text-xs text-muted-foreground">{value ? '开' : '关'}</span>
         <Switch checked={Boolean(value)} onCheckedChange={onChange} />
       </div>
     )
@@ -77,7 +77,7 @@ function ConfigField({
               {option
                 ? (optionLabels?.[option] ?? prettyName(option))
                 : schemaKey === 'display.personality'
-                  ? 'None'
+                  ? '无'
                   : '(none)'}
             </SelectItem>
           ))}
@@ -98,7 +98,7 @@ function ConfigField({
             onChange(n)
           }
         }}
-        placeholder="Not set"
+        placeholder="未设置"
         type="number"
         value={value === undefined || value === null ? '' : String(value)}
       />
@@ -117,7 +117,7 @@ function ConfigField({
               .filter(Boolean)
           )
         }
-        placeholder="comma-separated values"
+        placeholder="逗号分隔的值"
         value={Array.isArray(value) ? value.join(', ') : String(value ?? '')}
       />
     )
@@ -134,7 +134,7 @@ function ConfigField({
             /* keep last valid */
           }
         }}
-        placeholder="Not set"
+        placeholder="未设置"
         spellCheck={false}
         value={JSON.stringify(value, null, 2)}
       />,
@@ -149,14 +149,14 @@ function ConfigField({
       <Textarea
         className={cn('min-h-24 resize-y bg-background', CONTROL_TEXT)}
         onChange={e => onChange(e.target.value)}
-        placeholder="Not set"
+        placeholder="未设置"
         value={String(value ?? '')}
       />
     ) : (
       <Input
         className={cn('h-8', CONTROL_TEXT)}
         onChange={e => onChange(e.target.value)}
-        placeholder="Not set"
+        placeholder="未设置"
         value={String(value ?? '')}
       />
     ),
@@ -309,7 +309,7 @@ export function ConfigSettings({
     reader.onload = () => {
       try {
         updateConfig(JSON.parse(String(reader.result)))
-        notify({ kind: 'success', title: 'Config imported', message: 'Saving…' })
+        notify({ kind: 'success', title: '配置已导入', message: '保存中…' })
       } catch (err) {
         notifyError(err, 'Invalid config JSON')
       }
@@ -336,7 +336,7 @@ export function ConfigSettings({
         </div>
       )}
       {fields.length === 0 ? (
-        <EmptyState description="Try a different search term or choose another section." title="No matching settings" />
+        <EmptyState description="Try a different search term or choose another section." title="无匹配设置" />
       ) : (
         <div className="divide-y divide-border/40">
           {fields.map(([key, field]) => (

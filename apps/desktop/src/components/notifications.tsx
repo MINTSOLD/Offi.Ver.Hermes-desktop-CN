@@ -74,7 +74,7 @@ export function NotificationStack() {
       {overflowCount > 0 && (
         <div className={cn(STACK_SURFACE, 'flex min-h-8 items-center justify-between rounded-lg px-3 text-xs')}>
           <button className={cn(GHOST_BTN, 'font-medium')} onClick={() => setExpanded(v => !v)} type="button">
-            {expanded ? 'Hide' : 'Show'} {overflowCount} more {overflowCount === 1 ? 'notification' : 'notifications'}
+            {expanded ? '隐藏' : '显示'} {overflowCount} more {overflowCount === 1 ? 'notification' : 'notifications'}
           </button>
           <button className={GHOST_BTN} onClick={clearNotifications} type="button">
             Clear all
@@ -118,7 +118,7 @@ function NotificationItem({ notification }: { notification: AppNotification }) {
         </AlertDescription>
       </div>
       <button
-        aria-label="Dismiss notification"
+        aria-label="忽略通知"
         className="col-start-3 -mr-1 grid size-6 place-items-center rounded-md bg-transparent text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
         onClick={() => dismissNotification(notification.id)}
         type="button"

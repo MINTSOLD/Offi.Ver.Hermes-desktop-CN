@@ -219,7 +219,7 @@ function ClarifyToolPending({ args }: ToolCallMessagePartProps) {
             >
               <PencilLine className="size-3" />
             </span>
-            <span className="flex-1">Other (type your answer)</span>
+            <span className="flex-1">其他（输入你的答案）</span>
           </button>
         </div>
       )}
@@ -231,7 +231,7 @@ function ClarifyToolPending({ args }: ToolCallMessagePartProps) {
             disabled={submitting}
             onChange={event => setDraft(event.target.value)}
             onKeyDown={handleTextareaKey}
-            placeholder="Type your answer…"
+            placeholder="输入你的答案…"
             ref={textareaRef}
             value={draft}
           />
@@ -262,7 +262,7 @@ function ClarifyToolPending({ args }: ToolCallMessagePartProps) {
                 Skip
               </Button>
               <Button disabled={!ready || submitting || !draft.trim()} size="sm" type="submit">
-                {submitting ? <Loader2 className="size-3.5 animate-spin" /> : 'Send'}
+                {submitting ? <Loader2 className="size-3.5 animate-spin" /> : '发送'}
               </Button>
             </div>
           </div>

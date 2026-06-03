@@ -50,7 +50,7 @@ function EnvVarField({ envVar, isSet, onSaved, onCleared }: EnvVarFieldProps) {
       setEditing(false)
       setValue('')
       onSaved(envVar.key)
-      notify({ kind: 'success', title: 'Credential saved', message: `${envVar.key} updated.` })
+      notify({ kind: 'success', title: '凭据已保存', message: `${envVar.key} updated.` })
     } catch (err) {
       notifyError(err, `Failed to save ${envVar.key}`)
     } finally {
@@ -69,7 +69,7 @@ function EnvVarField({ envVar, isSet, onSaved, onCleared }: EnvVarFieldProps) {
       await deleteEnvVar(envVar.key)
       setRevealed(null)
       onCleared(envVar.key)
-      notify({ kind: 'success', title: 'Credential removed', message: `${envVar.key} removed.` })
+      notify({ kind: 'success', title: '凭据已移除', message: `${envVar.key} removed.` })
     } catch (err) {
       notifyError(err, `Failed to remove ${envVar.key}`)
     } finally {
@@ -100,7 +100,7 @@ function EnvVarField({ envVar, isSet, onSaved, onCleared }: EnvVarFieldProps) {
             <span className="font-mono text-xs font-medium">{envVar.key}</span>
             <Pill tone={isSet ? 'primary' : 'muted'}>
               {isSet && <Check className="size-3" />}
-              {isSet ? 'Set' : 'Not set'}
+              {isSet ? 'Set' : '未设置'}
             </Pill>
           </div>
           {envVar.prompt && envVar.prompt !== envVar.key && (
@@ -109,7 +109,7 @@ function EnvVarField({ envVar, isSet, onSaved, onCleared }: EnvVarFieldProps) {
         </div>
         <div className="flex shrink-0 items-center gap-1.5">
           {envVar.url && (
-            <Button asChild size="xs" title="Open provider docs" variant="ghost">
+            <Button asChild size="xs" title="打开提供商文档" variant="ghost">
               <a href={envVar.url} rel="noreferrer" target="_blank">
                 Docs
                 <ExternalLink className="size-3" />
@@ -117,7 +117,7 @@ function EnvVarField({ envVar, isSet, onSaved, onCleared }: EnvVarFieldProps) {
             </Button>
           )}
           {isSet && (
-            <Button onClick={() => void handleReveal()} size="icon-xs" title="Reveal value" variant="ghost">
+            <Button onClick={() => void handleReveal()} size="icon-xs" title="显示值" variant="ghost">
               {revealed !== null ? <EyeOff /> : <Eye />}
             </Button>
           )}
@@ -125,7 +125,7 @@ function EnvVarField({ envVar, isSet, onSaved, onCleared }: EnvVarFieldProps) {
             {isSet ? 'Replace' : 'Set'}
           </Button>
           {isSet && (
-            <Button disabled={busy} onClick={() => void handleClear()} size="icon-xs" title="Clear value" variant="ghost">
+            <Button disabled={busy} onClick={() => void handleClear()} size="icon-xs" title="清除值" variant="ghost">
               <Trash2 />
             </Button>
           )}
@@ -219,7 +219,7 @@ export function ToolsetConfigPanel({ toolset, onConfiguredChange }: ToolsetConfi
 
     try {
       await selectToolsetProvider(toolset, provider.name)
-      notify({ kind: 'success', title: 'Provider selected', message: `${provider.name} is now active.` })
+      notify({ kind: 'success', title: '提供商已选择', message: `${provider.name} is now active.` })
       onConfiguredChange?.()
     } catch (err) {
       notifyError(err, `Failed to select ${provider.name}`)
@@ -301,7 +301,7 @@ export function ToolsetConfigPanel({ toolset, onConfiguredChange }: ToolsetConfi
                   </p>
                 )}
                 {provider.env_vars.length === 0 ? (
-                  <p className="text-[0.72rem] text-muted-foreground">No API key required.</p>
+                  <p className="text-[0.72rem] text-muted-foreground">无需 API 密钥。</p>
                 ) : (
                   provider.env_vars.map(ev => (
                     <EnvVarField

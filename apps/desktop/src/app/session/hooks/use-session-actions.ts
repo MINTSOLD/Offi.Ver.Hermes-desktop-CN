@@ -332,7 +332,7 @@ export function useSessionActions({
       if (stored) {
         // Seed the sidebar preview with the user's first message so the row
         // reads meaningfully while the turn is in flight, instead of flashing
-        // "Untitled session" until the turn persists and auto-title runs. The
+        // "未命名会话" until the turn persists and auto-title runs. The
         // server later returns its own preview/title and supersedes this.
         upsertOptimisticSession(created, stored, null, preview?.trim() || null)
         navigate(sessionRoute(stored), { replace: true })
@@ -784,7 +784,7 @@ export function useSessionActions({
 
       try {
         await setSessionArchived(storedSessionId, true)
-        notify({ durationMs: 2_000, kind: 'success', message: 'Archived' })
+        notify({ durationMs: 2_000, kind: 'success', message: '已归档' })
       } catch (err) {
         if (archived) {
           setSessions(prev => [archived, ...prev.filter(s => s.id !== storedSessionId)])

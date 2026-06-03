@@ -30,11 +30,11 @@ interface MessagingViewProps extends React.ComponentProps<'section'> {
 type EditMap = Record<string, Record<string, string>>
 
 const STATE_LABELS: Record<string, string> = {
-  connected: 'Connected',
-  connecting: 'Connecting',
-  disabled: 'Disabled',
-  fatal: 'Error',
-  gateway_stopped: 'Messaging gateway stopped',
+  connected: '已连接',
+  connecting: '连接中',
+  disabled: '已禁用',
+  fatal: '错误',
+  gateway_stopped: '消息网关已停止',
   not_configured: 'Needs setup',
   pending_restart: 'Restart needed',
   retrying: 'Retrying',
@@ -80,96 +80,96 @@ const trimEdits = (edits: Record<string, string>): Record<string, string> =>
 
 const FIELD_COPY: Record<string, { advanced?: boolean; help?: string; label: string; placeholder?: string }> = {
   TELEGRAM_BOT_TOKEN: {
-    label: 'Bot token',
+    label: '机器人令牌',
     help: 'Create a bot with @BotFather, then paste the token it gives you.',
     placeholder: '123456:ABC...'
   },
   TELEGRAM_ALLOWED_USERS: {
-    label: 'Allowed Telegram user IDs',
+    label: '允许的 Telegram 用户 ID',
     help: 'Recommended. Comma-separated numeric IDs from @userinfobot. Without this, anyone can DM your bot.'
   },
   TELEGRAM_PROXY: {
-    label: 'Proxy URL',
+    label: '代理 URL',
     help: 'Only needed on networks where Telegram is blocked.',
     advanced: true
   },
   DISCORD_BOT_TOKEN: {
-    label: 'Bot token',
+    label: '机器人令牌',
     help: 'Create an application in the Discord Developer Portal, add a bot, then paste its token.'
   },
   DISCORD_ALLOWED_USERS: {
-    label: 'Allowed Discord user IDs',
+    label: '允许的 Discord 用户 ID',
     help: 'Recommended. Comma-separated Discord user IDs.'
   },
   DISCORD_REPLY_TO_MODE: {
-    label: 'Reply style',
+    label: '回复风格',
     help: 'first, all, or off.',
     advanced: true
   },
   SLACK_BOT_TOKEN: {
-    label: 'Slack bot token',
+    label: 'Slack 机器人令牌',
     help: 'Starts with xoxb-. Found under OAuth & Permissions after installing your Slack app.',
     placeholder: 'xoxb-...'
   },
   SLACK_APP_TOKEN: {
-    label: 'Slack app token',
+    label: 'Slack 应用令牌',
     help: 'Starts with xapp-. Required for Socket Mode.',
     placeholder: 'xapp-...'
   },
   SLACK_ALLOWED_USERS: {
-    label: 'Allowed Slack user IDs',
+    label: '允许的 Slack 用户 ID',
     help: 'Recommended. Comma-separated Slack user IDs.'
   },
   MATTERMOST_URL: {
-    label: 'Server URL',
+    label: '服务器 URL',
     placeholder: 'https://mattermost.example.com'
   },
   MATTERMOST_TOKEN: {
-    label: 'Bot token'
+    label: '机器人令牌'
   },
   MATTERMOST_ALLOWED_USERS: {
-    label: 'Allowed user IDs',
+    label: '允许的用户 ID',
     help: 'Recommended. Comma-separated Mattermost user IDs.'
   },
   MATRIX_HOMESERVER: {
-    label: 'Homeserver URL',
+    label: '主服务器 URL',
     placeholder: 'https://matrix.org'
   },
   MATRIX_ACCESS_TOKEN: {
-    label: 'Access token'
+    label: '访问令牌'
   },
   MATRIX_USER_ID: {
-    label: 'Bot user ID',
+    label: '机器人用户 ID',
     placeholder: '@hermes:example.org'
   },
   MATRIX_ALLOWED_USERS: {
-    label: 'Allowed Matrix user IDs',
+    label: '允许的 Matrix 用户 ID',
     help: 'Recommended. Comma-separated user IDs in @user:server format.'
   },
   SIGNAL_HTTP_URL: {
-    label: 'Signal bridge URL',
+    label: 'Signal 桥接 URL',
     placeholder: 'http://127.0.0.1:8080',
     help: 'URL of a running signal-cli REST bridge.'
   },
   SIGNAL_ACCOUNT: {
-    label: 'Phone number',
+    label: '电话号码',
     help: 'The number registered with your signal-cli bridge.'
   },
   SIGNAL_ALLOWED_USERS: {
-    label: 'Allowed Signal users',
+    label: '允许的 Signal 用户',
     help: 'Recommended. Comma-separated Signal identifiers.'
   },
   WHATSAPP_ENABLED: {
-    label: 'Enable WhatsApp bridge',
+    label: '启用 WhatsApp 桥接',
     help: 'Set automatically by the toggle below. Leave alone unless you know you need it.',
     advanced: true
   },
   WHATSAPP_MODE: {
-    label: 'Bridge mode',
+    label: '桥接模式',
     advanced: true
   },
   WHATSAPP_ALLOWED_USERS: {
-    label: 'Allowed WhatsApp users',
+    label: '允许的 WhatsApp 用户',
     help: 'Recommended. Comma-separated phone numbers or WhatsApp IDs.'
   }
 }
@@ -284,7 +284,7 @@ export function MessagingView({ setStatusbarItemGroup: _setStatusbarItemGroup, .
       notify({
         kind: 'success',
         title: enabled ? `${platform.name} enabled` : `${platform.name} disabled`,
-        message: 'Restart the gateway for this change to take effect.'
+        message: '重启网关以使此更改生效。'
       })
     } catch (err) {
       notifyError(err, `Failed to update ${platform.name}`)
@@ -309,7 +309,7 @@ export function MessagingView({ setStatusbarItemGroup: _setStatusbarItemGroup, .
       notify({
         kind: 'success',
         title: `${platform.name} setup saved`,
-        message: 'Restart the gateway to reconnect with the new credentials.'
+        message: '重启网关以使用新凭据重新连接。'
       })
     } catch (err) {
       notifyError(err, `Failed to save ${platform.name}`)
@@ -463,7 +463,7 @@ function PlatformDetail({
                 <SetupPill active={platform.configured}>
                   {platform.configured ? 'Credentials set' : 'Needs setup'}
                 </SetupPill>
-                {!platform.gateway_running && <SetupPill active={false}>Messaging gateway stopped</SetupPill>}
+                {!platform.gateway_running && <SetupPill active={false}>消息网关已停止</SetupPill>}
               </div>
               <PlatformHint platform={platform} />
             </div>
@@ -477,7 +477,7 @@ function PlatformDetail({
           )}
 
           <section>
-            <SectionTitle>Get your credentials</SectionTitle>
+            <SectionTitle>获取你的凭据</SectionTitle>
             <p className="mt-1 text-[length:var(--conversation-caption-font-size)] leading-(--conversation-caption-line-height) text-(--ui-text-tertiary)">
               {introCopy(platform)}
             </p>
@@ -515,7 +515,7 @@ function PlatformDetail({
 
           {optionalFields.length > 0 && (
             <section>
-              <SectionTitle>Recommended</SectionTitle>
+              <SectionTitle>推荐</SectionTitle>
               <div className="mt-3 space-y-4">
                 {optionalFields.map(field => (
                   <MessagingField
@@ -570,12 +570,12 @@ function PlatformDetail({
               onCheckedChange={onToggle}
             />
             <span className="text-xs font-medium text-muted-foreground">
-              {platform.enabled ? 'Enabled' : 'Disabled'}
+              {platform.enabled ? '已启用' : '已禁用'}
             </span>
           </label>
 
           <div className="ml-auto flex items-center gap-2">
-            {hasEdits && <span className="text-xs text-muted-foreground">Unsaved changes</span>}
+            {hasEdits && <span className="text-xs text-muted-foreground">未保存的更改</span>}
             <Button disabled={!hasEdits || isSavingEnv} onClick={onSave} size="sm">
               <Save />
               {isSavingEnv ? 'Saving...' : 'Save changes'}
@@ -659,7 +659,7 @@ function MessagingField({
           value={edits[field.key] || ''}
         />
         {field.url && (
-          <Button asChild size="icon-sm" title="Open docs" variant="ghost">
+          <Button asChild size="icon-sm" title="打开文档" variant="ghost">
             <a href={field.url} rel="noreferrer" target="_blank">
               <ExternalLink className="size-3.5" />
             </a>

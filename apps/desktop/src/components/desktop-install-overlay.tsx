@@ -50,11 +50,11 @@ interface StageRowProps {
 }
 
 const STATE_LABEL: Record<DesktopBootstrapStageState, string> = {
-  pending: 'Pending',
+  pending: '待处理',
   running: 'Installing',
-  succeeded: 'Done',
+  succeeded: '完成',
   skipped: 'Skipped',
-  failed: 'Failed'
+  failed: '失败'
 }
 
 function formatStageName(name: string): string {
@@ -281,14 +281,14 @@ export function DesktopInstallOverlay({ enabled = true }: DesktopInstallOverlayP
     return (
       <div className="fixed inset-0 z-[1400] flex items-center justify-center bg-background/90 backdrop-blur-md">
         <div className="w-full max-w-xl rounded-xl border bg-card p-8 shadow-xl">
-          <h2 className="text-2xl font-semibold tracking-tight">Hermes needs a one-time install</h2>
+          <h2 className="text-2xl font-semibold tracking-tight">Hermes 需要一次性安装</h2>
           <p className="mt-2 text-sm text-muted-foreground">
             Automated first-launch install isn{'\u2019'}t available on {platformLabel} yet. Open Terminal and run the
             command below, then relaunch this app. Subsequent launches will skip this step.
           </p>
 
           <div className="mt-4">
-            <div className="mb-1.5 text-xs font-medium text-muted-foreground">Install command</div>
+            <div className="mb-1.5 text-xs font-medium text-muted-foreground">安装命令</div>
             <pre className="overflow-x-auto rounded-md border bg-muted/50 px-3 py-2.5 font-mono text-[12px]">
               <code>{ups.installCommand}</code>
             </pre>
@@ -378,7 +378,7 @@ export function DesktopInstallOverlay({ enabled = true }: DesktopInstallOverlayP
           {totalCount === 0 && state.active && (
             <div className="mb-4 flex items-center gap-2 rounded-md border border-dashed bg-muted/40 px-3 py-2 text-sm text-muted-foreground">
               <Loader2 className="h-4 w-4 animate-spin" />
-              <span>Fetching installer manifest...</span>
+              <span>正在获取安装程序清单...</span>
             </div>
           )}
 
@@ -386,7 +386,7 @@ export function DesktopInstallOverlay({ enabled = true }: DesktopInstallOverlayP
             <div className="mb-4 rounded-md border border-destructive/30 bg-destructive/10 p-3 text-sm">
               <div className="mb-1 flex items-center gap-1.5 font-medium text-destructive">
                 <AlertTriangle className="h-4 w-4" />
-                <span>Error</span>
+                <span>错误</span>
               </div>
               <p className="whitespace-pre-wrap break-words text-foreground/90">{state.error}</p>
             </div>
@@ -427,7 +427,7 @@ export function DesktopInstallOverlay({ enabled = true }: DesktopInstallOverlayP
                 )}
               >
                 {state.log.length === 0 ? (
-                  <div className="text-muted-foreground">No output yet.</div>
+                  <div className="text-muted-foreground">暂无输出。</div>
                 ) : (
                   <>
                     {state.log.map((entry, i) => (

@@ -64,7 +64,7 @@ const API_KEY_OPTIONS: ApiKeyOption[] = [
     name: 'OpenRouter',
     short: 'one key, many models',
     envKey: 'OPENROUTER_API_KEY',
-    description: 'Hosts hundreds of models behind a single key. Good default for new installs.',
+    description: '通过单一密钥托管数百个模型。新安装的不错默认选择。',
     docsUrl: 'https://openrouter.ai/keys'
   },
   {
@@ -72,7 +72,7 @@ const API_KEY_OPTIONS: ApiKeyOption[] = [
     name: 'OpenAI',
     short: 'GPT-class models',
     envKey: 'OPENAI_API_KEY',
-    description: 'Direct access to OpenAI models.',
+    description: '直接访问 OpenAI 模型。',
     docsUrl: 'https://platform.openai.com/api-keys'
   },
   {
@@ -80,7 +80,7 @@ const API_KEY_OPTIONS: ApiKeyOption[] = [
     name: 'Google Gemini',
     short: 'Gemini models',
     envKey: 'GEMINI_API_KEY',
-    description: 'Direct access to Google Gemini models.',
+    description: '直接访问 Google Gemini 模型。',
     docsUrl: 'https://aistudio.google.com/app/apikey'
   },
   {
@@ -88,12 +88,12 @@ const API_KEY_OPTIONS: ApiKeyOption[] = [
     name: 'xAI Grok',
     short: 'Grok models',
     envKey: 'XAI_API_KEY',
-    description: 'Direct access to xAI Grok models.',
+    description: '直接访问 xAI Grok 模型。',
     docsUrl: 'https://console.x.ai/'
   },
   {
     id: 'local',
-    name: 'Local / custom endpoint',
+    name: '本地 / 自定义端点',
     short: 'self-hosted',
     envKey: 'OPENAI_BASE_URL',
     description: 'Point Hermes at a local or self-hosted OpenAI-compatible endpoint (vLLM, llama.cpp, Ollama, etc).',
@@ -235,7 +235,7 @@ function Header() {
           <Sparkles className="size-5" />
         </div>
         <div>
-          <h2 className="text-[0.9375rem] font-semibold tracking-tight">Let's get you setup with Hermes Agent</h2>
+          <h2 className="text-[0.9375rem] font-semibold tracking-tight">让我们为你设置 Hermes Agent</h2>
           <p className="mt-1 max-w-xl text-[0.8125rem] leading-5 text-(--ui-text-tertiary)">
             Connect a model provider to start chatting. Most options take one click.
           </p>
@@ -278,7 +278,7 @@ export function Picker({ ctx }: { ctx: OnboardingContext }) {
   }
 
   if (providers === null) {
-    return <Status>Looking up providers...</Status>
+    return <Status>正在查找提供商...</Status>
   }
 
   const select = (p: OAuthProvider) => void startProviderOAuth(p, ctx)
@@ -306,7 +306,7 @@ export function Picker({ ctx }: { ctx: OnboardingContext }) {
           onClick={() => setShowAll(persistShowAll(!showAll))}
           type="button"
         >
-          {showAll ? 'Collapse' : 'Other providers'}
+          {showAll ? '折叠' : 'Other providers'}
           <ChevronDown className={cn('size-3.5 transition', showAll && 'rotate-180')} />
         </button>
       ) : null}
@@ -478,7 +478,7 @@ function ApiKeyForm({ canGoBack, ctx }: { canGoBack: boolean; ctx: OnboardingCon
       <div className="grid gap-2">
         <div className="flex items-center justify-between gap-3">
           <p className="text-sm leading-6 text-muted-foreground">{option.description}</p>
-          {option.docsUrl ? <DocsLink href={option.docsUrl}>Get a key</DocsLink> : null}
+          {option.docsUrl ? <DocsLink href={option.docsUrl}>获取密钥</DocsLink> : null}
         </div>
         <Input
           autoComplete="off"
@@ -496,7 +496,7 @@ function ApiKeyForm({ canGoBack, ctx }: { canGoBack: boolean; ctx: OnboardingCon
       <div className="flex justify-end">
         <Button disabled={!canSave || saving} onClick={() => void submit()}>
           {saving ? <Loader2 className="size-4 animate-spin" /> : <KeyRound className="size-4" />}
-          {saving ? 'Connecting' : 'Connect'}
+          {saving ? '连接中' : '连接'}
         </Button>
       </div>
     </div>
@@ -547,17 +547,17 @@ function FlowPanel({ ctx, flow }: { ctx: OnboardingContext; flow: OnboardingFlow
       <Step title={`Sign in with ${title}`}>
         <ol className="list-decimal space-y-1 pl-5 text-sm text-muted-foreground">
           <li>We opened {title} in your browser.</li>
-          <li>Authorize Hermes there.</li>
-          <li>Copy the authorization code and paste it below.</li>
+          <li>在那里授权 Hermes。</li>
+          <li>复制授权码并粘贴到下方。</li>
         </ol>
         <Input
           autoFocus
           onChange={e => setOnboardingCode(e.target.value)}
           onKeyDown={e => e.key === 'Enter' && void submitOnboardingCode(ctx)}
-          placeholder="Paste authorization code"
+          placeholder="粘贴授权码"
           value={flow.code}
         />
-        <FlowFooter left={<DocsLink href={flow.start.auth_url}>Re-open authorization page</DocsLink>}>
+        <FlowFooter left={<DocsLink href={flow.start.auth_url}>重新打开授权页面</DocsLink>}>
           <CancelBtn />
           <Button disabled={!flow.code.trim()} onClick={() => void submitOnboardingCode(ctx)}>
             Continue
@@ -574,7 +574,7 @@ function FlowPanel({ ctx, flow }: { ctx: OnboardingContext; flow: OnboardingFlow
           We opened {title} in your browser. Authorize Hermes there and you'll be connected
           automatically — nothing to copy or paste.
         </p>
-        <FlowFooter left={<DocsLink href={flow.start.auth_url}>Re-open sign-in page</DocsLink>}>
+        <FlowFooter left={<DocsLink href={flow.start.auth_url}>重新打开登录页面</DocsLink>}>
           <span className="flex items-center gap-2 text-xs text-muted-foreground">
             <Loader2 className="size-3 animate-spin" />
             Waiting for you to authorize...
@@ -614,7 +614,7 @@ function FlowPanel({ ctx, flow }: { ctx: OnboardingContext; flow: OnboardingFlow
     <Step title={`Sign in with ${title}`}>
       <p className="text-sm text-muted-foreground">We opened {title} in your browser. Enter this code there:</p>
       <CodeBlock copied={flow.copied} large onCopy={() => void copyDeviceCode()} text={flow.start.user_code} />
-      <FlowFooter left={<DocsLink href={flow.start.verification_url}>Re-open verification page</DocsLink>}>
+      <FlowFooter left={<DocsLink href={flow.start.verification_url}>重新打开验证页面</DocsLink>}>
         <span className="flex items-center gap-2 text-xs text-muted-foreground">
           <Loader2 className="size-3 animate-spin" />
           Waiting for you to authorize...
@@ -649,7 +649,7 @@ function CodeBlock({
     <div className="flex items-center justify-between gap-3 rounded-2xl border border-border bg-secondary/30 px-4 py-3">
       <code className={cn('font-mono', large ? 'text-2xl tracking-[0.4em]' : 'text-sm')}>{text}</code>
       <Button onClick={onCopy} size="sm" variant="outline">
-        {copied ? <Check className="size-4" /> : 'Copy'}
+        {copied ? <Check className="size-4" /> : '复制'}
       </Button>
     </div>
   )
@@ -709,7 +709,7 @@ function ConfirmingModelPanel({
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="min-w-0">
             <div className="flex items-center gap-2">
-              <p className="text-xs uppercase tracking-wide text-muted-foreground">Default model</p>
+              <p className="text-xs uppercase tracking-wide text-muted-foreground">默认模型</p>
               {freeTier === true && (
                 <span className="rounded-sm bg-emerald-500/15 px-1 py-0.5 text-[0.6rem] font-semibold uppercase tracking-wide text-emerald-600 dark:text-emerald-400">
                   Free tier

@@ -35,7 +35,7 @@ import type { SetStatusbarItemGroup } from '../shell/statusbar-controls'
 const DEFAULT_DELIVER = 'local'
 
 const DELIVERY_OPTIONS: ReadonlyArray<{ label: string; value: string }> = [
-  { label: 'This desktop', value: 'local' },
+  { label: '此桌面', value: 'local' },
   { label: 'Telegram', value: 'telegram' },
   { label: 'Discord', value: 'discord' },
   { label: 'Slack', value: 'slack' },
@@ -75,13 +75,13 @@ const SCHEDULE_OPTIONS: ReadonlyArray<ScheduleOption> = [
   },
   {
     expr: '*/15 * * * *',
-    hint: 'Every 15 minutes',
-    label: 'Every 15 minutes',
+    hint: '每 15 分钟',
+    label: '每 15 分钟',
     value: 'every-15-minutes'
   },
   {
     hint: 'Cron syntax or natural language',
-    label: 'Custom',
+    label: '自定义',
     value: 'custom'
   }
 ]
@@ -326,7 +326,7 @@ export function CronView({ setStatusbarItemGroup: _setStatusbarItemGroup, ...pro
       const result = await getCronJobs()
       setJobs(result)
     } catch (err) {
-      notifyError(err, 'Failed to load cron jobs')
+      notifyError(err, '加载定时任务失败')
     } finally {
       setRefreshing(false)
     }
@@ -372,7 +372,7 @@ export function CronView({ setStatusbarItemGroup: _setStatusbarItemGroup, ...pro
     try {
       const updated = await triggerCronJob(job.id)
       setJobs(current => (current ? current.map(row => (row.id === job.id ? updated : row)) : current))
-      notify({ kind: 'success', title: 'Cron triggered', message: truncate(jobTitle(job), 60) })
+      notify({ kind: 'success', title: '定时任务已触发', message: truncate(jobTitle(job), 60) })
     } catch (err) {
       notifyError(err, 'Failed to trigger cron job')
     } finally {
@@ -390,7 +390,7 @@ export function CronView({ setStatusbarItemGroup: _setStatusbarItemGroup, ...pro
     try {
       await deleteCronJob(pendingDelete.id)
       setJobs(current => (current ? current.filter(row => row.id !== pendingDelete.id) : current))
-      notify({ kind: 'success', title: 'Cron deleted', message: truncate(jobTitle(pendingDelete), 60) })
+      notify({ kind: 'success', title: '定时任务已删除', message: truncate(jobTitle(pendingDelete), 60) })
       setPendingDelete(null)
     } catch (err) {
       notifyError(err, 'Failed to delete cron job')
@@ -409,7 +409,7 @@ export function CronView({ setStatusbarItemGroup: _setStatusbarItemGroup, ...pro
       })
 
       setJobs(current => (current ? [...current, created] : [created]))
-      notify({ kind: 'success', title: 'Cron created', message: truncate(jobTitle(created), 60) })
+      notify({ kind: 'success', title: '定时任务已创建', message: truncate(jobTitle(created), 60) })
     } else if (editor.mode === 'edit') {
       const updated = await updateCronJob(editor.job.id, {
         prompt: values.prompt,
@@ -419,7 +419,7 @@ export function CronView({ setStatusbarItemGroup: _setStatusbarItemGroup, ...pro
       })
 
       setJobs(current => (current ? current.map(row => (row.id === updated.id ? updated : row)) : current))
-      notify({ kind: 'success', title: 'Cron updated', message: truncate(jobTitle(updated), 60) })
+      notify({ kind: 'success', title: '定时任务已更新', message: truncate(jobTitle(updated), 60) })
     }
 
     setEditor({ mode: 'closed' })
@@ -498,7 +498,7 @@ export function CronView({ setStatusbarItemGroup: _setStatusbarItemGroup, ...pro
       <Dialog onOpenChange={open => !open && !deleting && setPendingDelete(null)} open={pendingDelete !== null}>
         <DialogContent className="max-w-md">
           <DialogHeader>
-            <DialogTitle>Delete cron job?</DialogTitle>
+            <DialogTitle>删除定时任务？</DialogTitle>
             <DialogDescription>
               {pendingDelete ? (
                 <>
@@ -514,7 +514,7 @@ export function CronView({ setStatusbarItemGroup: _setStatusbarItemGroup, ...pro
               Cancel
             </Button>
             <Button disabled={deleting} onClick={() => void handleConfirmDelete()} variant="destructive">
-              {deleting ? 'Deleting...' : 'Delete'}
+              {deleting ? 'Deleting...' : '删除'}
             </Button>
           </DialogFooter>
         </DialogContent>
@@ -578,21 +578,21 @@ function CronJobRow({
           aria-label={isPaused ? 'Resume cron' : 'Pause cron'}
           disabled={busy}
           onClick={onPauseResume}
-          title={isPaused ? 'Resume' : 'Pause'}
+          title={isPaused ? '恢复' : '暂停'}
         >
           {isPaused ? <Play className="size-3.5" /> : <Pause className="size-3.5" />}
         </IconAction>
-        <IconAction aria-label="Trigger now" disabled={busy} onClick={onTrigger} title="Trigger now">
+        <IconAction aria-label="立即触发" disabled={busy} onClick={onTrigger} title="立即触发">
           <Zap className="size-3.5" />
         </IconAction>
-        <IconAction aria-label="Edit cron" onClick={onEdit} title="Edit">
+        <IconAction aria-label="编辑定时任务" onClick={onEdit} title="编辑">
           <Pencil className="size-3.5" />
         </IconAction>
         <IconAction
-          aria-label="Delete cron"
+          aria-label="删除定时任务"
           className="text-muted-foreground hover:bg-destructive/10 hover:text-destructive"
           onClick={onDelete}
-          title="Delete"
+          title="删除"
         >
           <Trash2 className="size-3.5" />
         </IconAction>
@@ -726,7 +726,7 @@ function CronEditorDialog({
         schedule: trimmedSchedule
       })
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to save cron job')
+      setError(err instanceof Error ? err.message : '保存定时任务失败')
     } finally {
       setSaving(false)
     }
@@ -745,12 +745,12 @@ function CronEditorDialog({
         </DialogHeader>
 
         <form className="grid gap-4" onSubmit={handleSubmit}>
-          <Field htmlFor="cron-name" label="Name" optional>
+          <Field htmlFor="cron-name" label="名称" optional>
             <Input
               autoFocus
               id="cron-name"
               onChange={event => setName(event.target.value)}
-              placeholder="Morning briefing"
+              placeholder="早间简报"
               value={name}
             />
           </Field>
@@ -760,7 +760,7 @@ function CronEditorDialog({
               className="min-h-24 font-mono"
               id="cron-prompt"
               onChange={event => setPrompt(event.target.value)}
-              placeholder="Summarize my unread Slack threads and email me the top 5..."
+              placeholder="总结我未读的 Slack 消息并邮件发送前 5 条..."
               value={prompt}
             />
           </Field>
@@ -803,7 +803,7 @@ function CronEditorDialog({
                 className="font-mono"
                 id="cron-schedule"
                 onChange={event => setSchedule(event.target.value)}
-                placeholder="0 9 * * * or weekdays at 9am"
+                placeholder="0 9 * * * 或工作日上午 9 点"
                 value={schedule}
               />
               <FieldHint>Cron expression, or phrases like "every hour" or "weekdays at 9am".</FieldHint>

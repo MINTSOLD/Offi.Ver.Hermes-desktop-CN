@@ -149,7 +149,7 @@ export function ChatBar({
   const busyAction = busy && hasComposerPayload ? 'queue' : 'stop'
   const showHelpHint = draft === '?'
 
-  const placeholder = disabled ? 'Starting Hermes...' : 'Send follow-up'
+  const placeholder = disabled ? '正在启动 Hermes...' : '发送后续消息'
 
   const focusInput = useCallback(() => {
     focusComposerInput(editorRef.current)
@@ -1038,7 +1038,7 @@ export function ChatBar({
   const input = (
     <div className={cn('relative', stacked ? 'w-full' : 'min-w-(--composer-input-inline-min-width) flex-1')}>
       <div
-        aria-label="Message"
+        aria-label="消息"
         autoCorrect="off"
         autoCapitalize="off"
         className={cn(

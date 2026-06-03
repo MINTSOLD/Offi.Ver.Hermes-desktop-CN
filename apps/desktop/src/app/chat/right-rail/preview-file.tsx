@@ -372,7 +372,7 @@ function SourceView({ filePath, language, text }: { filePath: string; language: 
               key={line}
               onClick={event => handleLineClick(event, line)}
               onDragStart={event => handleDragStart(event, line)}
-              title="Click to select · shift-click to extend · drag to composer"
+              title="单击选择 · shift+单击扩展 · 拖动到输入框"
             >
               {line}
             </div>
@@ -485,7 +485,7 @@ export function LocalFilePreview({ reloadKey, target }: { reloadKey: number; tar
   }
 
   if (state.error) {
-    return <PreviewEmptyState body={state.error} title="Preview unavailable" />
+    return <PreviewEmptyState body={state.error} title="预览不可用" />
   }
 
   if (
@@ -503,7 +503,7 @@ export function LocalFilePreview({ reloadKey, target }: { reloadKey: number; tar
             ? `Previewing ${target.label} may show unreadable text.`
             : `${target.label} is ${formatBytes(size)}. Hermes will only show the first 512 KB.`
         }
-        primaryAction={{ label: 'Preview anyway', onClick: () => setForcePreview(true) }}
+        primaryAction={{ label: '仍要预览', onClick: () => setForcePreview(true) }}
         title={binary ? 'This looks like a binary file' : 'This file is large'}
         tone="warning"
       />
@@ -547,7 +547,7 @@ export function LocalFilePreview({ reloadKey, target }: { reloadKey: number; tar
   return (
     <PreviewEmptyState
       body={`${target.mimeType || 'This file type'} can still be attached as context.`}
-      title="No inline preview"
+      title="无内联预览"
     />
   )
 }

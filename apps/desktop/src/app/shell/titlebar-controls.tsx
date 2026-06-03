@@ -84,12 +84,12 @@ export function TitlebarControls({
       active: commandCenterOpen,
       icon: <Codicon name="search" />,
       id: 'search',
-      label: 'Search',
+      label: '搜索',
       onSelect: () => {
         triggerHaptic('open')
         onOpenSearch()
       },
-      title: 'Search sessions, views, and actions'
+      title: '搜索会话、视图和操作'
     },
     ...leftTools
   ]
@@ -117,7 +117,7 @@ export function TitlebarControls({
     {
       icon: <Codicon name="settings-gear" />,
       id: 'settings',
-      label: 'Open settings',
+      label: '打开设置',
       onSelect: () => {
         triggerHaptic('open')
         onOpenSettings()
@@ -133,7 +133,7 @@ export function TitlebarControls({
   return (
     <>
       <div
-        aria-label="Window controls"
+        aria-label="窗口控制"
         className="fixed left-(--titlebar-controls-left) top-(--titlebar-controls-top) z-70 flex translate-y-0.5 flex-row items-center gap-x-1 pointer-events-auto select-none [-webkit-app-region:no-drag]"
       >
         {leftToolbarTools
@@ -153,7 +153,7 @@ export function TitlebarControls({
       */}
       {visiblePaneTools.length > 0 && (
         <div
-          aria-label="Pane controls"
+          aria-label="面板控制"
           className="fixed top-(--titlebar-controls-top) right-[calc(var(--titlebar-tools-right)+var(--shell-preview-toolbar-gap,0))] z-70 flex flex-row items-center gap-x-1 pointer-events-auto select-none [-webkit-app-region:no-drag]"
         >
           {visiblePaneTools.map(tool => (
@@ -163,7 +163,7 @@ export function TitlebarControls({
       )}
 
       <div
-        aria-label="App controls"
+        aria-label="应用控制"
         className="fixed right-(--titlebar-tools-right) top-(--titlebar-controls-top) z-70 flex flex-row items-center justify-end gap-x-1 pointer-events-auto select-none [-webkit-app-region:no-drag]"
       >
         {visibleSystemToolsBeforeSettings.map(tool => (
@@ -206,7 +206,7 @@ function ProfilesMenuButton({ navigate }: { navigate: ReturnType<typeof useNavig
           }}
         >
           <Codicon name="account" size="1rem" />
-          <span>Manage profiles</span>
+          <span>管理配置文件</span>
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

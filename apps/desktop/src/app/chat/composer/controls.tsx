@@ -65,7 +65,7 @@ export function ComposerControls({
       <DictationButton disabled={disabled} onToggle={onDictate} state={state.voice} status={voiceStatus} />
       {showVoicePrimary ? (
         <Button
-          aria-label="Start voice conversation"
+          aria-label="开始语音对话"
           className={PRIMARY_ICON_BTN}
           disabled={disabled}
           onClick={() => {
@@ -73,17 +73,17 @@ export function ComposerControls({
             conversation.onStart()
           }}
           size="icon"
-          title="Start voice conversation"
+          title="开始语音对话"
           type="button"
         >
           <AudioLines size={17} />
         </Button>
       ) : (
         <Button
-          aria-label={busy ? (busyAction === 'queue' ? 'Queue message' : 'Stop') : 'Send'}
+          aria-label={busy ? (busyAction === 'queue' ? '排队消息' : '停止') : '发送'}
           className={PRIMARY_ICON_BTN}
           disabled={disabled || !canSubmit}
-          title={busy ? (busyAction === 'queue' ? 'Queue message' : 'Stop') : 'Send'}
+          title={busy ? (busyAction === 'queue' ? '排队消息' : '停止') : '发送'}
           type="submit"
         >
           {busy ? (
@@ -127,7 +127,7 @@ function ConversationPill({
   return (
     <div className="ml-auto flex shrink-0 items-center gap-(--composer-control-gap)">
       <Button
-        aria-label={muted ? 'Unmute microphone' : 'Mute microphone'}
+        aria-label={muted ? '取消静音' : '静音麦克风'}
         aria-pressed={muted}
         className={cn(GHOST_ICON_BTN, 'p-0', muted && 'bg-muted text-muted-foreground')}
         disabled={disabled}
@@ -136,7 +136,7 @@ function ConversationPill({
           onToggleMute()
         }}
         size="icon"
-        title={muted ? 'Unmute microphone' : 'Mute microphone'}
+        title={muted ? '取消静音' : '静音麦克风'}
         type="button"
         variant="ghost"
       >
@@ -144,34 +144,34 @@ function ConversationPill({
       </Button>
       {listening && (
         <Button
-          aria-label="Stop listening and send"
+          aria-label="停止聆听并发送"
           className="h-(--composer-control-size) shrink-0 gap-1.5 rounded-full px-2.5 text-xs text-muted-foreground hover:bg-accent hover:text-foreground"
           disabled={disabled}
           onClick={() => {
             triggerHaptic('submit')
             onStopTurn()
           }}
-          title="Stop listening and send"
+          title="停止聆听并发送"
           type="button"
           variant="ghost"
         >
           <Square className="fill-current" size={11} />
-          <span>Stop</span>
+          <span>停止</span>
         </Button>
       )}
       <Button
-        aria-label="End voice conversation"
+        aria-label="结束语音对话"
         className="h-(--composer-control-size) gap-1.5 rounded-full bg-primary px-3 text-xs font-medium text-primary-foreground hover:bg-primary/90"
         disabled={disabled}
         onClick={() => {
           triggerHaptic('close')
           onEnd()
         }}
-        title="End voice conversation"
+        title="结束语音对话"
         type="button"
       >
         <ConversationIndicator level={level} listening={listening} speaking={speaking} />
-        <span>End</span>
+        <span>结束</span>
       </Button>
       <span className="sr-only" role="status">
         {label}
@@ -221,7 +221,7 @@ function DictationButton({
   const active = state.active || status !== 'idle'
 
   const aria =
-    status === 'recording' ? 'Stop dictation' : status === 'transcribing' ? 'Transcribing dictation' : 'Voice dictation'
+    status === 'recording' ? '停止听写' : status === 'transcribing' ? '正在转录听写' : '语音听写'
 
   return (
     <Button

@@ -70,7 +70,7 @@ export function AppearanceSettings() {
         <section className="rounded-xl border border-(--ui-stroke-tertiary) bg-(--ui-chat-bubble-background) p-3 shadow-sm">
           <div className="mb-3 flex items-center justify-between gap-3">
             <div>
-              <div className="text-sm font-medium">Color Mode</div>
+              <div className="text-sm font-medium">颜色模式</div>
               <div className="mt-1 text-xs text-muted-foreground">
                 Pick a fixed mode or let Hermes follow your system setting.
               </div>
@@ -117,7 +117,7 @@ export function AppearanceSettings() {
         <section className="rounded-xl border border-(--ui-stroke-tertiary) bg-(--ui-chat-bubble-background) p-3 shadow-sm">
           <div className="mb-3 flex items-center justify-between gap-3">
             <div>
-              <div className="text-sm font-medium">Tool Call Display</div>
+              <div className="text-sm font-medium">工具调用显示</div>
               <div className="mt-1 text-xs text-muted-foreground">
                 Product hides raw tool payloads; Technical shows full input/output.
               </div>
@@ -130,12 +130,12 @@ export function AppearanceSettings() {
                 {
                   id: 'product',
                   label: 'Product',
-                  description: 'Human-friendly tool activity with concise summaries.'
+                  description: '人性化的工具活动与简洁摘要。'
                 },
                 {
                   id: 'technical',
                   label: 'Technical',
-                  description: 'Include raw tool args/results and low-level details.'
+                  description: '包含原始工具参数/结果和低级细节。'
                 }
               ] as const
             ).map(option => {

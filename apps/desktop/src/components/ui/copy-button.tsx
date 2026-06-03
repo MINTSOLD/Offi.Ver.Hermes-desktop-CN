@@ -61,7 +61,7 @@ export function CopyButton({
   errorMessage = 'Copy failed',
   haptic = true,
   iconClassName,
-  label = 'Copy',
+  label = '复制',
   onCopied,
   onCopyError,
   preventDefault = false,
@@ -139,7 +139,7 @@ export function CopyButton({
       ? status === 'copied'
         ? 'Copied'
         : status === 'error'
-          ? 'Failed'
+          ? '失败'
           : (children ?? label)
       : null
 

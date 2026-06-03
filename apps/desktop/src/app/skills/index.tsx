@@ -231,7 +231,7 @@ export function SkillsView({ setStatusbarItemGroup: _setStatusbarItemGroup, ...p
       ) : mode === 'skills' ? (
         <div className="h-full overflow-y-auto px-4 py-3">
           {visibleSkills.length === 0 ? (
-            <EmptyState description="Try a broader search or different category." title="No skills found" />
+            <EmptyState description="Try a broader search or different category." title="未找到技能" />
           ) : (
             <div className="space-y-4">
               {skillGroups.map(([category, list]) => (
@@ -267,7 +267,7 @@ export function SkillsView({ setStatusbarItemGroup: _setStatusbarItemGroup, ...p
       ) : (
         <div className="h-full overflow-y-auto px-4 py-3">
           {visibleToolsets.length === 0 ? (
-            <EmptyState description="Try a broader search query." title="No toolsets found" />
+            <EmptyState description="Try a broader search query." title="未找到工具集" />
           ) : (
             <div className="space-y-2">
               <div className="text-xs text-muted-foreground">

@@ -115,7 +115,7 @@ function ConsoleRow({ copyText, log, onSend, onToggleSelect, selected }: Console
         <button
           className="rounded-md p-1 text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
           onClick={onSend}
-          title="Send this entry to chat"
+          title="将此条目发送到聊天"
           type="button"
         >
           <Send className="size-3" />
@@ -191,7 +191,7 @@ export function PreviewConsolePanel({
     consoleState.clearSelection()
     notify({
       kind: 'success',
-      title: 'Sent to chat',
+      title: '已发送到聊天',
       message: `${entries.length} log entr${entries.length === 1 ? 'y' : 'ies'} added to composer`
     })
   }
@@ -202,7 +202,7 @@ export function PreviewConsolePanel({
       style={{ '--preview-console-height': `${consoleHeight}px` } as CSSProperties}
     >
       <div
-        aria-label="Resize preview console"
+        aria-label="调整预览控制台大小"
         className="group absolute inset-x-0 -top-1 z-1 h-2 cursor-row-resize"
         onDoubleClick={() => consoleState.setHeight(CONSOLE_HEADER_HEIGHT)}
         onPointerDown={startConsoleResize}
@@ -250,7 +250,7 @@ export function PreviewConsolePanel({
             className="inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[0.625rem] text-muted-foreground transition-colors hover:bg-accent hover:text-foreground disabled:opacity-40"
             disabled={logs.length === 0}
             onClick={consoleState.clear}
-            title="Clear console"
+            title="清空控制台"
             type="button"
           >
             <Trash2 className="size-3" />
@@ -278,7 +278,7 @@ export function PreviewConsolePanel({
             )
           })
         ) : (
-          <div className="py-2 text-muted-foreground/70">No console messages yet.</div>
+          <div className="py-2 text-muted-foreground/70">暂无控制台消息。</div>
         )}
       </div>
     </div>

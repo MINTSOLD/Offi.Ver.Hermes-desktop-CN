@@ -95,9 +95,9 @@ export function ModelMenuPanel({ gateway, onSelectModel, requestGateway }: Model
   return (
     <>
       <DropdownMenuSearch
-        aria-label="Search models"
+        aria-label="搜索模型"
         onValueChange={setSearch}
-        placeholder="Search models"
+        placeholder="搜索模型"
         value={search}
       />
 
@@ -157,11 +157,11 @@ export function ModelMenuPanel({ gateway, onSelectModel, requestGateway }: Model
                 // Grayed text: active row shows live state (Fast + effort);
                 // others show a fast-capability hint.
                 const meta = isCurrent
-                  ? [fastControl.kind !== 'none' && fastControl.on ? 'Fast' : null, reasoningEffortLabel(currentReasoningEffort) || 'Med']
+                  ? [fastControl.kind !== 'none' && fastControl.on ? '快速' : null, reasoningEffortLabel(currentReasoningEffort) || 'Med']
                       .filter(Boolean)
                       .join(' ')
                   : caps?.fast || family.fastId
-                    ? 'Fast'
+                    ? '快速'
                     : ''
 
                 // Every row is a hover-Edit submenu trigger. Activating it

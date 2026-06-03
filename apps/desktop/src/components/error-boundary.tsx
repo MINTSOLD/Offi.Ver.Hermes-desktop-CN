@@ -60,7 +60,7 @@ function RootErrorFallback({ error, reset }: ErrorBoundaryFallbackProps) {
             <AlertTriangle className="size-5" />
           </div>
           <div>
-            <h2 className="text-[0.9375rem] font-semibold tracking-tight">Something broke in the interface</h2>
+            <h2 className="text-[0.9375rem] font-semibold tracking-tight">界面出现了问题</h2>
             <p className="mt-1 text-[0.8125rem] leading-5 text-(--ui-text-tertiary)">
               The view hit an unexpected error. Your chats and settings are safe - try again, or reload the window.
             </p>

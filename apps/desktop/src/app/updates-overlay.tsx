@@ -27,7 +27,7 @@ const STAGE_LABELS: Record<DesktopUpdateStage, string> = {
   pull: 'Almost there…',
   pydeps: 'Finishing up…',
   restart: 'Restarting Hermes…',
-  manual: 'Update from your terminal',
+  manual: '从终端更新',
   error: 'Update paused'
 }
 
@@ -125,7 +125,7 @@ function IdleView({
 }) {
   if (!status && checking) {
     return (
-      <CenteredStatus icon={<Loader2 className="size-6 animate-spin text-primary" />} title="Looking for updates…" />
+      <CenteredStatus icon={<Loader2 className="size-6 animate-spin text-primary" />} title="正在检查更新…" />
     )
   }
 
@@ -138,7 +138,7 @@ function IdleView({
           </Button>
         }
         icon={<AlertCircle className="size-6 text-muted-foreground" />}
-        title="Couldn’t check for updates"
+        title="无法检查更新"
       />
     )
   }
@@ -153,7 +153,7 @@ function IdleView({
         }
         body={status.message ?? 'This version of Hermes can’t update itself from inside the app.'}
         icon={<AlertCircle className="size-6 text-muted-foreground" />}
-        title="Update not available"
+        title="没有可用更新"
       />
     )
   }
@@ -168,7 +168,7 @@ function IdleView({
         }
         body="Check your connection and try again."
         icon={<AlertCircle className="size-6 text-muted-foreground" />}
-        title="Couldn’t check for updates"
+        title="无法检查更新"
       />
     )
   }
@@ -183,7 +183,7 @@ function IdleView({
         }
         body="You’re running the latest version."
         icon={<CheckCircle2 className="size-7 text-emerald-600 dark:text-emerald-400" />}
-        title="You’re all set"
+        title="已是最新版本"
       />
     )
   }
@@ -199,7 +199,7 @@ function IdleView({
           <Sparkles className="size-7" />
         </span>
 
-        <DialogTitle className="text-center text-xl">New update available</DialogTitle>
+        <DialogTitle className="text-center text-xl">有可用更新</DialogTitle>
         <DialogDescription className="text-center text-sm">
           A new version of Hermes is ready to install.
         </DialogDescription>
@@ -260,7 +260,7 @@ function ManualView({ command, onDone }: { command: string; onDone: () => void }
           <Terminal className="size-7" />
         </span>
 
-        <DialogTitle className="text-center text-xl">Update from your terminal</DialogTitle>
+        <DialogTitle className="text-center text-xl">从终端更新</DialogTitle>
         <DialogDescription className="text-center text-sm">
           You installed Hermes from the command line, so updates run there too. Paste this into your terminal:
         </DialogDescription>
@@ -332,7 +332,7 @@ function ApplyingView({ apply }: { apply: UpdateApplyState }) {
         />
       </div>
 
-      <p className="text-center text-xs text-muted-foreground">Hermes will close to apply the update.</p>
+      <p className="text-center text-xs text-muted-foreground">Hermes 将关闭以应用更新。</p>
     </div>
   )
 }

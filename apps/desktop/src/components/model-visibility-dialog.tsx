@@ -77,7 +77,7 @@ export function ModelVisibilityDialog({ gw, onOpenChange, onOpenProviders, open,
             autoFocus
             className="h-5 w-full bg-transparent text-xs text-foreground placeholder:text-(--ui-text-tertiary) focus:outline-none"
             onChange={event => setSearch(event.target.value)}
-            placeholder="Search models"
+            placeholder="搜索模型"
             type="text"
             value={search}
           />
@@ -86,7 +86,7 @@ export function ModelVisibilityDialog({ gw, onOpenChange, onOpenProviders, open,
         <div className="max-h-[55vh] overflow-y-auto pb-1">
           {providers.length === 0 ? (
             <div className="px-3 py-5 text-center text-xs text-muted-foreground">
-              {modelOptions.isPending ? 'Loading…' : 'No authenticated providers.'}
+              {modelOptions.isPending ? 'Loading…' : '无已认证的提供商。'}
             </div>
           ) : (
             providers.map(provider => {

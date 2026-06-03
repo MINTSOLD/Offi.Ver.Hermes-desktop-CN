@@ -25,7 +25,7 @@ const HOTKEYS: [string, string][] = [
 export function HelpHint() {
   return (
     <div className={COMPLETION_DRAWER_CLASS} data-slot="composer-completion-drawer" data-state="open" role="dialog">
-      <Section title="Common commands">
+      <Section title="常用命令">
         {COMMON_COMMANDS.map(([key, desc]) => (
           <Row description={desc} key={key} keyLabel={key} mono />
         ))}

@@ -1,9 +1,9 @@
 const REASONING_LABELS: Record<string, string> = {
-  none: 'Off',
+  none: '关',
   minimal: 'Min',
-  low: 'Low',
+  low: '低',
   medium: 'Med',
-  high: 'High',
+  high: '高',
   xhigh: 'Max'
 }
 
@@ -26,13 +26,13 @@ export function modelBaseId(model: string): string {
 }
 
 // Trailing model-id variants that should render as a grayed tag beside the
-// name (e.g. "Opus 4.8" + "Fast") rather than collapsing two distinct ids to
+// name (e.g. "Opus 4.8" + "快速") rather than collapsing two distinct ids to
 // the same display name.
 const VARIANT_TAGS: ReadonlyArray<readonly [RegExp, string]> = [
-  [/-fast$/i, 'Fast'],
+  [/-fast$/i, '快速'],
   [/-thinking$/i, 'Thinking'],
-  [/-preview$/i, 'Preview'],
-  [/-latest$/i, 'Latest']
+  [/-preview$/i, '预览版'],
+  [/-latest$/i, '最新']
 ]
 
 const titleCase = (text: string): string => text.replace(/\b\w/g, char => char.toUpperCase()).trim()
@@ -92,7 +92,7 @@ export function formatModelStatusLabel(
   // Fast is shown when the speed=fast param is on (options.fastMode) OR the
   // active model is a `…-fast` variant (fast via a separate model id).
   if (options?.fastMode || /-fast$/i.test(modelBaseId(model))) {
-    parts.push('Fast')
+    parts.push('快速')
   }
 
   // Always surface the effort (empty = Hermes default of medium) so the

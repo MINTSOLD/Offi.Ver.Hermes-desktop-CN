@@ -25,19 +25,19 @@ import type { ChatBarState } from './types'
 
 const PROMPT_SNIPPETS: readonly PromptSnippet[] = [
   {
-    description: 'Audit the current change for regressions, dropped edge cases, and missing tests.',
-    label: 'Code review',
-    text: 'Please review this for bugs, regressions, and missing tests.'
+    description: '审查当前变更是否存在回归问题, dropped edge cases, and missing tests.',
+    label: '代码审查',
+    text: '请审查此内容中的错误、回归和缺失的测试。'
   },
   {
-    description: 'Outline an approach before touching code so the diff stays focused.',
-    label: 'Implementation plan',
-    text: 'Please make a concise implementation plan before changing code.'
+    description: '在修改代码之前先概述方法 so the diff stays focused.',
+    label: '实现方案',
+    text: '请在修改代码之前制定一个简洁的实现计划。'
   },
   {
-    description: 'Walk through how the selected code works and link to the key files.',
-    label: 'Explain this',
-    text: 'Please explain how this works and point me to the key files.'
+    description: '逐步讲解所选代码的工作原理 and link to the key files.',
+    label: '解释此内容',
+    text: '请解释其工作原理并指出关键文件。'
   }
 ]
 
@@ -130,8 +130,8 @@ function PromptSnippetsDialog({
     <Dialog onOpenChange={onOpenChange} open={open}>
       <DialogContent className="max-w-md gap-3">
         <DialogHeader>
-          <DialogTitle>Prompt snippets</DialogTitle>
-          <DialogDescription>Pick a starter prompt to drop into the composer.</DialogDescription>
+          <DialogTitle>提示片段</DialogTitle>
+          <DialogDescription>选择一个起始提示放入输入框。</DialogDescription>
         </DialogHeader>
         <ul className="grid gap-1">
           {snippets.map(snippet => (

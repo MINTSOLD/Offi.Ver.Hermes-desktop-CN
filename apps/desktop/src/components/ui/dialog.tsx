@@ -62,7 +62,7 @@ function DialogContent({
             data-slot="dialog-close-button"
           >
             <Codicon name="close" size="1rem" />
-            <span className="sr-only">Close</span>
+            <span className="sr-only">关闭</span>
           </DialogPrimitive.Close>
         )}
       </DialogPrimitive.Content>

@@ -541,7 +541,7 @@ export function ArtifactsView({ setStatusbarItemGroup: _setStatusbarItemGroup, .
       ) : visibleArtifacts.length === 0 ? (
         <div className="grid h-full place-items-center px-6 text-center">
           <div>
-            <div className="text-sm font-medium">No artifacts found</div>
+            <div className="text-sm font-medium">未找到工件</div>
             <div className="mt-1 text-xs text-muted-foreground">
               Generated images and file outputs will appear here as sessions produce them.
             </div>
@@ -823,7 +823,7 @@ const ARTIFACT_COLUMNS: readonly ArtifactColumn[] = [
   {
     Cell: PrimaryCell,
     bodyClassName: 'p-0',
-    header: filter => (filter === 'link' ? 'Link title' : filter === 'file' ? 'Name' : 'Title / name'),
+    header: filter => (filter === 'link' ? 'Link title' : filter === 'file' ? '名称' : 'Title / name'),
     id: 'primary',
     width: filter => (filter === 'link' ? 'w-[50%]' : 'w-[35%]')
   },

@@ -116,7 +116,7 @@ export function ProfilesView({
       }
 
       await createProfile({ name: trimmed, clone_from_default: cloneFromDefault })
-      notify({ kind: 'success', title: 'Profile created', message: trimmed })
+      notify({ kind: 'success', title: '配置文件已创建', message: trimmed })
       setSelectedName(trimmed)
       await refresh()
     },
@@ -136,7 +136,7 @@ export function ProfilesView({
       }
 
       await renameProfile(from, target)
-      notify({ kind: 'success', title: 'Profile renamed', message: `${from} → ${target}` })
+      notify({ kind: 'success', title: '配置文件已重命名', message: `${from} → ${target}` })
       setSelectedName(target)
       await refresh()
     },
@@ -152,7 +152,7 @@ export function ProfilesView({
 
     try {
       await deleteProfile(pendingDelete.name)
-      notify({ kind: 'success', title: 'Profile deleted', message: pendingDelete.name })
+      notify({ kind: 'success', title: '配置文件已删除', message: pendingDelete.name })
       setPendingDelete(null)
       setSelectedName(null)
       await refresh()
@@ -195,7 +195,7 @@ export function ProfilesView({
                   </li>
                 ))}
                 {profiles.length === 0 && (
-                  <li className="px-2 py-4 text-center text-xs text-muted-foreground">No profiles yet.</li>
+                  <li className="px-2 py-4 text-center text-xs text-muted-foreground">暂无配置文件。</li>
                 )}
               </ul>
             </aside>
@@ -212,7 +212,7 @@ export function ProfilesView({
                 <div className="grid h-full place-items-center px-6 py-12 text-center text-sm text-muted-foreground">
                   <div>
                     <Users className="mx-auto size-6 text-muted-foreground/60" />
-                    <p className="mt-3">Select a profile to view its details.</p>
+                    <p className="mt-3">选择配置文件以查看其详情。</p>
                   </div>
                 </div>
               )}
@@ -230,7 +230,7 @@ export function ProfilesView({
       <Dialog onOpenChange={open => !open && !deleting && setPendingDelete(null)} open={pendingDelete !== null}>
         <DialogContent className="max-w-md">
           <DialogHeader>
-            <DialogTitle>Delete profile?</DialogTitle>
+            <DialogTitle>删除配置文件？</DialogTitle>
             <DialogDescription>
               {pendingDelete ? (
                 <>
@@ -245,7 +245,7 @@ export function ProfilesView({
               Cancel
             </Button>
             <Button disabled={deleting} onClick={() => void handleConfirmDelete()} variant="destructive">
-              {deleting ? 'Deleting...' : 'Delete'}
+              {deleting ? 'Deleting...' : '删除'}
             </Button>
           </DialogFooter>
         </DialogContent>
@@ -294,7 +294,7 @@ function ProfileDetail({
     try {
       const { command } = await getProfileSetupCommand(profile.name)
       await navigator.clipboard.writeText(command)
-      notify({ kind: 'success', title: 'Setup command copied', message: command })
+      notify({ kind: 'success', title: '设置命令已复制', message: command })
     } catch (err) {
       notifyError(err, 'Failed to copy setup command')
     } finally {
@@ -359,7 +359,7 @@ function ProfileDetail({
                     {profile.provider && <span className="text-muted-foreground"> · {profile.provider}</span>}
                   </>
                 ) : (
-                  <span className="text-muted-foreground">Not set</span>
+                  <span className="text-muted-foreground">未设置</span>
                 )}
               </DetailRow>
               <DetailRow label="Skills">{profile.skill_count}</DetailRow>
@@ -417,7 +417,7 @@ function SoulEditor({ profileName }: { profileName: string }) {
         }
       } catch (err) {
         if (requestRef.current === profileName) {
-          setError(err instanceof Error ? err.message : 'Failed to load SOUL.md')
+          setError(err instanceof Error ? err.message : '加载 SOUL.md 失败')
         }
       } finally {
         if (requestRef.current === profileName) {
@@ -439,7 +439,7 @@ function SoulEditor({ profileName }: { profileName: string }) {
       setOriginal(content)
       notify({ kind: 'success', title: 'SOUL.md saved', message: profileName })
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to save SOUL.md')
+      setError(err instanceof Error ? err.message : '保存 SOUL.md 失败')
     } finally {
       setSaving(false)
     }
@@ -454,7 +454,7 @@ function SoulEditor({ profileName }: { profileName: string }) {
             The system prompt and persona instructions baked into this profile.
           </p>
         </div>
-        {dirty && <span className="text-[0.65rem] text-muted-foreground">Unsaved changes</span>}
+        {dirty && <span className="text-[0.65rem] text-muted-foreground">未保存的更改</span>}
       </div>
 
       {loading ? (
@@ -531,7 +531,7 @@ function CreateProfileDialog({
       await onCreate(trimmed, cloneFromDefault)
       onClose()
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to create profile')
+      setError(err instanceof Error ? err.message : '创建配置文件失败')
     } finally {
       setSaving(false)
     }
@@ -541,7 +541,7 @@ function CreateProfileDialog({
     <Dialog onOpenChange={value => !value && !saving && onClose()} open={open}>
       <DialogContent className="max-w-md">
         <DialogHeader>
-          <DialogTitle>New profile</DialogTitle>
+          <DialogTitle>新建配置文件</DialogTitle>
           <DialogDescription>
             Profiles are independent Hermes environments: separate config, skills, and SOUL.md.
           </DialogDescription>
@@ -573,7 +573,7 @@ function CreateProfileDialog({
               type="checkbox"
             />
             <span>
-              <span className="font-medium">Clone from default</span>
+              <span className="font-medium">从默认克隆</span>
               <span className="ml-2 text-xs text-muted-foreground">
                 Copy config, skills, and SOUL.md from your default profile.
               </span>
@@ -651,7 +651,7 @@ function RenameProfileDialog({
     try {
       await onRename(trimmed)
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to rename profile')
+      setError(err instanceof Error ? err.message : '重命名配置文件失败')
     } finally {
       setSaving(false)
     }
@@ -661,7 +661,7 @@ function RenameProfileDialog({
     <Dialog onOpenChange={value => !value && !saving && onClose()} open={open}>
       <DialogContent className="max-w-md">
         <DialogHeader>
-          <DialogTitle>Rename profile</DialogTitle>
+          <DialogTitle>重命名配置文件</DialogTitle>
           <DialogDescription>
             Renaming updates the profile directory and any wrapper scripts in{' '}
             <span className="font-mono">~/.local/bin</span>.
@@ -697,7 +697,7 @@ function RenameProfileDialog({
               Cancel
             </Button>
             <Button disabled={saving || invalid || unchanged} type="submit">
-              {saving ? 'Renaming...' : 'Rename'}
+              {saving ? 'Renaming...' : '重命名'}
             </Button>
           </DialogFooter>
         </form>

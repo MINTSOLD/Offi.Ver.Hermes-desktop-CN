@@ -97,7 +97,7 @@ function PreviewLoadError({
         </>
       }
       consoleHeight={consoleHeight}
-      primaryAction={{ label: 'Try again', onClick: onRetry }}
+      primaryAction={{ label: '重试', onClick: onRetry }}
       secondaryAction={
         onRestartServer
           ? {
@@ -243,8 +243,8 @@ export function PreviewPane({
 
       notify({
         kind: 'info',
-        title: 'Restarting preview server',
-        message: 'Hermes is working in the background. Watch the preview console for progress.',
+        title: '正在重启预览服务器',
+        message: 'Hermes 正在后台工作。请关注预览控制台查看进度。',
         durationMs: 4000
       })
     } catch (error) {
@@ -352,14 +352,14 @@ export function PreviewPane({
       reloadPreview()
       notify({
         kind: 'success',
-        title: 'Preview server restarted',
+        title: '预览服务器已重启',
         message: previewServerRestart.message?.slice(0, 160) || 'Reloading the preview now.',
         durationMs: 3500
       })
     } else if (previewServerRestart.status === 'error') {
       notify({
         kind: 'warning',
-        title: 'Preview restart failed',
+        title: '预览重启失败',
         message: previewServerRestart.message?.slice(0, 200) || 'Hermes could not restart the server.',
         durationMs: 6000
       })
@@ -396,7 +396,7 @@ export function PreviewPane({
 
     appendConsoleEntry({
       level: 1,
-      message: 'Workspace changed, reloading preview'
+      message: '工作区已更改，正在重新加载预览'
     })
     reloadPreview()
   }, [appendConsoleEntry, reloadPreview, reloadRequest, target.kind])
@@ -614,7 +614,7 @@ export function PreviewPane({
                 target="_blank"
                 title={`Open ${currentUrl}`}
               >
-                {previewLabel || 'Preview'}
+                {previewLabel || '预览版'}
               </a>
             </div>
           </div>

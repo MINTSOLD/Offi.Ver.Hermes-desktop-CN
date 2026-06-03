@@ -50,7 +50,7 @@ function PaginationButton({ className, isActive, ...props }: PaginationButtonPro
 function PaginationPrevious({ className, ...props }: React.ComponentProps<'button'>) {
   return (
     <button
-      aria-label="Go to previous page"
+      aria-label="上一页"
       className={cn(
         'inline-flex h-5 items-center justify-center gap-0.5 rounded border border-transparent px-1 text-[0.6875rem] leading-none text-muted-foreground transition-colors hover:bg-accent hover:text-foreground disabled:pointer-events-none disabled:opacity-45',
         className
@@ -68,7 +68,7 @@ function PaginationPrevious({ className, ...props }: React.ComponentProps<'butto
 function PaginationNext({ className, ...props }: React.ComponentProps<'button'>) {
   return (
     <button
-      aria-label="Go to next page"
+      aria-label="下一页"
       className={cn(
         'inline-flex h-5 items-center justify-center gap-0.5 rounded border border-transparent px-1 text-[0.6875rem] leading-none text-muted-foreground transition-colors hover:bg-accent hover:text-foreground disabled:pointer-events-none disabled:opacity-45',
         className
@@ -77,7 +77,7 @@ function PaginationNext({ className, ...props }: React.ComponentProps<'button'>)
       type="button"
       {...props}
     >
-      <span>Next</span>
+      <span>下一步</span>
       <Codicon name="chevron-right" size="0.75rem" />
     </button>
   )

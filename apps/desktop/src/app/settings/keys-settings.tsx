@@ -46,7 +46,7 @@ function EnvActions({
   return (
     <div className="flex shrink-0 items-center gap-1.5">
       {info.url && (
-        <Button asChild size="xs" title="Open provider docs" variant="ghost">
+        <Button asChild size="xs" title="打开提供商文档" variant="ghost">
           <a href={info.url} rel="noreferrer" target="_blank">
             Docs
           </a>
@@ -56,7 +56,7 @@ function EnvActions({
         <Button
           onClick={() => onReveal(varKey)}
           size="icon-xs"
-          title={isRevealed ? 'Hide value' : 'Reveal value'}
+          title={isRevealed ? 'Hide value' : '显示值'}
           variant="ghost"
         >
           {isRevealed ? <EyeOff /> : <Eye />}
@@ -70,7 +70,7 @@ function EnvActions({
           disabled={saving === varKey}
           onClick={() => onClear(varKey)}
           size="icon-xs"
-          title="Clear value"
+          title="清除值"
           variant="ghost"
         >
           <Trash2 />
@@ -126,7 +126,7 @@ function EnvVarRow({
             <span className="font-mono text-xs font-medium">{varKey}</span>
             <Pill tone={info.is_set ? 'primary' : 'muted'}>
               {info.is_set && <Check className="size-3" />}
-              {info.is_set ? 'Set' : 'Not set'}
+              {info.is_set ? 'Set' : '未设置'}
             </Pill>
           </div>
           <p className="mt-1 text-xs leading-5 text-muted-foreground">{info.description}</p>
@@ -165,7 +165,7 @@ function EnvVarRow({
           />
           <Button disabled={saving === varKey || !edits[varKey]} onClick={() => onSave(varKey)} size="sm">
             <Save />
-            {saving === varKey ? 'Saving' : 'Save'}
+            {saving === varKey ? 'Saving' : '保存'}
           </Button>
           <Button onClick={() => setEdits(c => withoutKey(c, varKey))} size="sm" variant="outline">
             <Codicon name="close" />
@@ -305,7 +305,7 @@ export function KeysSettings({ query }: SearchProps) {
     const labels: Record<string, string> = {
       tool: 'Tools',
       messaging: 'Messaging',
-      setting: 'Settings'
+      setting: '设置'
     }
 
     return ['tool', 'messaging', 'setting'].flatMap(cat => {
@@ -339,7 +339,7 @@ export function KeysSettings({ query }: SearchProps) {
       await setEnvVar(key, value)
       patchVar(key, { is_set: true, redacted_value: redactedValue(value) })
       clearLocalState(key)
-      notify({ kind: 'success', title: 'Credential saved', message: `${key} updated.` })
+      notify({ kind: 'success', title: '凭据已保存', message: `${key} updated.` })
     } catch (err) {
       notifyError(err, `Failed to save ${key}`)
     } finally {
@@ -358,7 +358,7 @@ export function KeysSettings({ query }: SearchProps) {
       await deleteEnvVar(key)
       patchVar(key, { is_set: false, redacted_value: null })
       clearLocalState(key)
-      notify({ kind: 'success', title: 'Credential removed', message: `${key} removed.` })
+      notify({ kind: 'success', title: '凭据已移除', message: `${key} removed.` })
     } catch (err) {
       notifyError(err, `Failed to remove ${key}`)
     } finally {
@@ -403,7 +403,7 @@ export function KeysSettings({ query }: SearchProps) {
         <SectionHeading
           icon={Zap}
           meta={`${configuredCount} of ${providerGroups.length} configured`}
-          title="LLM providers"
+          title="LLM 提供商"
         />
         <div className="grid gap-2">
           {providerGroups.map(group => (
